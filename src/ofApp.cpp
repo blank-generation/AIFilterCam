@@ -48,6 +48,10 @@ void ofApp::setup() {
     fboSettings.useDepth = false;
     fboSettings.useStencil = false;
     inputFbo.allocate(fboSettings);
+    fboSettings.width = LiveMotion::kInputWidth;
+    fboSettings.height = LiveMotion::kInputHeight;
+    motionFbo.allocate(fboSettings);
+    motion.reset();
 
     controls.setup("AI FILTER CAM");
     controls.setWidthElements(300);
@@ -55,7 +59,8 @@ void ofApp::setup() {
     controls.add(strength.set("strength", 0.65f, 0.25f, 0.95f));
     controls.add(steps.set("steps", 2, 1, 4));
     controls.add(seed.set("seed", 42, 0, 999999));
-    controls.add(smoothing.set("temporal blend", 0.15f, 0.0f, 0.90f));
+    controls.add(smoothing.set("temporal blend", 0.0f, 0.0f, 0.90f));
+    controls.add(liveMotion.set("live motion", 1.0f, 0.0f, 1.0f));
     controls.add(transitionDuration.set("transition (s)", 0.15f, 0.0f, 1.5f));
     controls.add(transitionWarp.set("transition warp", 0.55f, 0.0f, 1.0f));
     controls.add(transitionMode.set("transition mode", 1, 0, 2));
@@ -71,21 +76,48 @@ void ofApp::setup() {
 
 void ofApp::update() {
     refreshSources();
-    consumeInferenceOutput();
-    updateDisplayPixels();
-    updateWebcam();
-
-    if (!webcamOpen && sourceIndex >= 0 && inputClient.lockTexture()) {
-        auto & inputTexture = inputClient.getTexture();
-        inputFbo.begin();
-        ofClear(0, 0, 0, 255);
-        ofSetColor(255);
-        inputTexture.draw(0, 0, kModelWidth, kModelHeight);
-        inputFbo.end();
-        inputClient.unlockTexture();
-
+    const bool webcamFrame = updateWebcam();
+    const bool newFrame = webcamFrame || updateSyphon();
+    if (newFrame) {
         hasInputFrame = true;
+        trackMotion();
+    }
+    // Take the finished AI frame before sending the next one, so each keeps the
+    // motion measured since its own source frame.
+    consumeInferenceOutput();
+    if (newFrame) {
         queueInference();
+    }
+    updateDisplayPixels();
+}
+
+bool ofApp::updateSyphon() {
+    if (webcamOpen || sourceIndex < 0 || !inputClient.lockTexture()) {
+        return false;
+    }
+    auto & inputTexture = inputClient.getTexture();
+    inputFbo.begin();
+    ofClear(0, 0, 0, 255);
+    ofSetColor(255);
+    inputTexture.draw(0, 0, kModelWidth, kModelHeight);
+    inputFbo.end();
+    inputClient.unlockTexture();
+    return true;
+}
+
+void ofApp::trackMotion() {
+    if (!enabled || liveMotion <= 0.0f) {
+        motion.reset();
+        return;
+    }
+    motionFbo.begin();
+    ofClear(0, 0, 0, 255);
+    ofSetColor(255);
+    inputFbo.draw(0, 0, LiveMotion::kInputWidth, LiveMotion::kInputHeight);
+    motionFbo.end();
+    motionFbo.readToPixels(motionPixels);
+    if (motionPixels.getNumChannels() == 3) {
+        motion.track(motionPixels.getData());
     }
 }
 
@@ -239,6 +271,7 @@ void ofApp::selectSource(int index) {
     sourceIndex = ofClamp(index, 0, static_cast<int>(sources.size()) - 1);
     if (!webcamOpen) {
         hasInputFrame = false;
+        motion.reset();
     }
     inputClient.set(sources[sourceIndex]);
     selectedSourceId = sourceId(sources[sourceIndex]);
@@ -255,9 +288,10 @@ bool ofApp::hasSource() const {
     return webcamOpen || sourceIndex >= 0;
 }
 
-void ofApp::updateWebcam() {
+bool ofApp::updateWebcam() {
     if (useWebcam != webcamOpen) {
         hasInputFrame = false;
+        motion.reset();
         if (webcamOpen) {
             webcam.close();
             webcamOpen = false;
@@ -270,12 +304,12 @@ void ofApp::updateWebcam() {
         }
     }
     if (!webcamOpen) {
-        return;
+        return false;
     }
 
     webcam.update();
     if (!webcam.isFrameNew()) {
-        return;
+        return false;
     }
 
     // Crop the center to the model's aspect ratio instead of stretching it.
@@ -292,9 +326,7 @@ void ofApp::updateWebcam() {
                                        (height - cropHeight) * 0.5f,
                                        cropWidth, cropHeight);
     inputFbo.end();
-
-    hasInputFrame = true;
-    queueInference();
+    return true;
 }
 
 void ofApp::startInference() {
@@ -388,6 +420,14 @@ void ofApp::queueInference() {
     if (!enabled || !modelReady || inferenceBusy.exchange(true)) {
         return;
     }
+    {
+        // A result can arrive after this update looked for one; collect it first.
+        std::lock_guard lock(inferenceMutex);
+        if (outputReady) {
+            inferenceBusy = false;
+            return;
+        }
+    }
 
     inputFbo.readToPixels(inputPixels);
     if (inputPixels.getNumChannels() != 3) {
@@ -408,6 +448,7 @@ void ofApp::queueInference() {
         pendingHideFaces = hideFaces;
         inferenceRequested = true;
     }
+    motion.sourceCaptured();
     inferenceCondition.notify_one();
 }
 
@@ -431,6 +472,7 @@ void ofApp::consumeInferenceOutput() {
         hasPreviousAi = true;
     }
     currentAiPixels = std::move(frame);
+    motion.resultReceived();
     transitionStartMs = ofGetElapsedTimeMillis();
     hasAiFrame = true;
 }
@@ -446,12 +488,18 @@ void ofApp::updateDisplayPixels() {
         progress = static_cast<float>(elapsed) / (transitionDuration * 1000.0f);
     }
 
+    movedCurrentPixels.allocate(kModelWidth, kModelHeight, OF_PIXELS_RGB);
+    motion.warp(LiveMotion::Frame::Current, currentAiPixels.getData(),
+                movedCurrentPixels.getData(), kModelWidth, kModelHeight, liveMotion);
     if (hasPreviousAi && progress < 1.0f) {
-        applyTransition(previousAiPixels, currentAiPixels, displayPixels,
+        movedPreviousPixels.allocate(kModelWidth, kModelHeight, OF_PIXELS_RGB);
+        motion.warp(LiveMotion::Frame::Previous, previousAiPixels.getData(),
+                    movedPreviousPixels.getData(), kModelWidth, kModelHeight, liveMotion);
+        applyTransition(movedPreviousPixels, movedCurrentPixels, displayPixels,
                         progress, transitionMode, transitionWarp);
     } else {
         hasPreviousAi = false;
-        displayPixels = currentAiPixels;
+        displayPixels = movedCurrentPixels;
     }
 
     displayTexture.loadData(displayPixels);

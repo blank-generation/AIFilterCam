@@ -3,26 +3,57 @@
 **A live AI video filter for VJs, running entirely on your Mac.**
 
 AIFilterCam takes a webcam or any [Syphon](https://syphon.info) source, repaints
-it from a text prompt with SD-Turbo, and publishes the result as a new Syphon source for
-your VJ, projection or streaming software.
+it from a text prompt with SD-Turbo, and publishes the result as a new Syphon
+source for your VJ, projection or streaming software.
 
 Inspired by [Dcam](https://github.com/keijiro/Dcam) by
 [Keijiro Takahashi](https://github.com/keijiro).
 
-<!-- Add a demo GIF or video link here. -->
+![Webcam input on the left and AIFilterCam output on the right: a waving person becomes an abstract cityscape that moves with them](docs/demo.gif)
+
+*Webcam in, AI out, with the prompt "Abstract Cityscape" and `hide faces` on.*
 
 - **Local:** inference runs through Core ML. After setup it needs no internet
   connection or API key.
 - **Responsive:** inference runs on a background thread, so the UI and Syphon
   output keep running while the next AI frame is generated.
-- **Made for live use:** animated transitions fill the gap between AI frames.
+- **Made for live use:** motion tracking moves the AI image with the live video
+  between AI frames, and animated transitions blend them together.
 
 Built with C++ and [openFrameworks](https://openframeworks.cc).
+
+## Why I made it
+
+I write openFrameworks apps and shaders for live visuals, mostly as part of
+Television Dust, a new-media art practice I co-founded. My setup is generally
+NDI cameras going into Magic Music Visuals, with a bunch of shaders on top. Dcam
+was the inspiration for this, but I wanted something I could drop into that
+setup. So everything goes in and out over Syphon, and you can stick it between
+whatever apps you're already using.
+
+I also wanted more knobs to play with. You can change the prompt, how far it
+drifts from the video, how it moves and how it cuts between frames, all while
+it's running.
+
+## What's new here
+
+This isn't a port of Dcam. The model, its Core ML conversion and the plugin that
+runs it all come from Keijiro's work. Here's what I added:
+
+- **Live motion:** the AI only manages a couple of frames a second, which feels
+  laggy when you're moving. So the app tracks the motion in the live video
+  (optical flow) and pushes the last AI frame around to follow it.
+- **Syphon in and out:** it's one step in a chain, not the whole setup.
+- **Faster frames:** a lot of the time was going into getting images in and out
+  of the model, not the AI part itself. Swapping in TAESD, a much smaller
+  encoder and decoder, took that from 488 ms to 37 ms per frame.
+- **Hide faces:** the model loves painting faces. This blurs them before it sees
+  them, so you get something else instead.
 
 ## How it works
 
 ```
-Syphon or webcam in -> 640x384 frame -> SD-Turbo (Core ML) -> temporal blend -> transition -> Syphon out
+Syphon or webcam in -> 640x384 frame -> SD-Turbo (Core ML) -> temporal blend -> live motion -> transition -> Syphon out
 ```
 
 AIFilterCam always processes the newest available frame and skips the ones that
@@ -69,6 +100,9 @@ For a quick test, press `W` to use your webcam and allow camera access when
 macOS asks. For live use, start an app that publishes a Syphon source, then
 choose `AIFilterCam Output` as the source in the app that receives the result.
 
+AIFilterCam doesn't read NDI directly. To use an NDI camera, bring it in through
+an app that can turn NDI into Syphon.
+
 ## Controls
 
 - `prompt`: visual description applied to the source.
@@ -77,7 +111,10 @@ choose `AIFilterCam Output` as the source in the app that receives the result.
 - `steps`: one to four configured LCM steps. The app raises this internally
   when necessary to keep the selected strength valid.
 - `seed`: fixed noise seed. Keeping it fixed reduces frame-to-frame flicker.
-- `temporal blend`: blends the previous AI result into the latest result.
+- `temporal blend`: blends the previous AI result into the latest result. This
+  reduces flicker but leaves a faint double outline on moving subjects.
+- `live motion`: how strongly the AI image is moved to follow the live video while
+  the next AI frame is generated. Set to `0` to turn it off.
 - `transition (s)`: duration of the effect that plays when a new AI frame
   arrives. Set to `0` for hard cuts.
 - `transition warp`: amount of horizontal displacement used by the wipe and
@@ -90,33 +127,40 @@ choose `AIFilterCam Output` as the source in the app that receives the result.
   privacy.
 - `AI enabled`: toggles between Core ML inference and direct passthrough.
 
-The transition runs on the CPU over the `640x384` keyframes and is applied to
-both the on-screen preview and the published `AIFilterCam Output`, so the
-latency between AI keyframes is filled with motion instead of a hard cut.
+Live motion and transitions are applied to both the on-screen preview and the
+published `AIFilterCam Output`.
 
-Arrow keys select a Syphon source, W toggles the webcam, Space toggles bypass, and Tab hides the
-controls.
+Arrow keys select a Syphon source, W toggles the webcam, Space toggles bypass,
+and Tab hides the controls.
 
 ## Latency
 
-SD-Turbo does not generate at video frame rate. Like Dcam, AIFilterCam displays
-the latest completed AI frame while processing the newest available input. The
-built-in transition effects interpolate between successive keyframes to mask
-inference latency during live use.
+Measured on a MacBook Pro with an M4 Pro (16-core GPU, 24 GB), at 640x384 and the
+default `strength` of 0.65:
+
+| | `steps` 2 (default) | `steps` 4 |
+|---|---|---|
+| Time per AI frame | 0.43 s | 0.73 s |
+| New AI frames per second | 2.3 | 1.4 |
+
+**The output itself runs at 60 fps.** Between AI frames, live motion moves the
+latest one to follow the video, which takes under 3 ms per frame. Fast movement
+smears like wet paint, and anything new in the shot appears with the next AI
+frame.
 
 ## Inspiration and credits
 
 AIFilterCam is inspired by [Dcam](https://github.com/keijiro/Dcam), Keijiro
-Takahashi's real-time AI camera project. It uses the same SD-Turbo model and
-inference settings, along with his Core ML
+Takahashi's Unity project for live AI visuals. It uses the same SD-Turbo model and
+started from the same inference settings, along with his Core ML
 [model conversion](https://huggingface.co/keijiro-tk/coreml-sd-turbo-640x384)
-and [plugin](https://github.com/keijiro/UnityMLStableDiffusion). AIFilterCam is
-a separate openFrameworks app built around Syphon and is not affiliated with
-Dcam.
+and [plugin](https://github.com/keijiro/UnityMLStableDiffusion). The fast image
+encoder and decoder are [TAESD](https://github.com/madebyollin/taesd) by Ollin
+Boer Bohan. AIFilterCam is not affiliated with Dcam.
 
 ## Licence
 
-The code is available under the [MIT licence](LICENSE). The model, plugin and
-libraries are downloaded separately and have their own terms, listed in
-[THIRD_PARTY.md](THIRD_PARTY.md). SD-Turbo in particular uses the Stability AI
+The code is available under the [MIT licence](LICENSE). The SD-Turbo model, plugin
+and libraries are downloaded separately, and TAESD is included. Each has its own
+terms, listed in [THIRD_PARTY.md](THIRD_PARTY.md). SD-Turbo in particular uses the Stability AI
 Community License, which limits commercial use for larger organisations.

@@ -921,7 +921,8 @@
 				"1714B9A4-9A66-4EC4-9EFC-B48C88FFDC90",
 				"849FD362-EBA4-4F3C-B0E9-56A69E57A554",
 				"991B987C-E3D4-4A49-97F7-4A29DA99DE24",
-				"A1FC00010000000000000003"
+				"A1FC00010000000000000003",
+				"A1FC00010000000000000006"
 			],
 			"isa": "PBXSourcesBuildPhase",
 			"runOnlyForDeploymentPostprocessing": "0"
@@ -1100,7 +1101,9 @@
 				"E4B69E1E0A3A1BDC003C02F2",
 				"E4B69E1F0A3A1BDC003C02F2",
 				"A1FC00010000000000000001",
-				"A1FC00010000000000000002"
+				"A1FC00010000000000000002",
+				"A1FC00010000000000000004",
+				"A1FC00010000000000000005"
 			],
 			"isa": "PBXGroup",
 			"path": "src",
@@ -1240,6 +1243,26 @@
 		},
 		"A1FC00010000000000000003": {
 			"fileRef": "A1FC00010000000000000002",
+			"isa": "PBXBuildFile"
+		},
+		"A1FC00010000000000000004": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.c.h",
+			"name": "LiveMotion.h",
+			"path": "src/LiveMotion.h",
+			"sourceTree": "SOURCE_ROOT"
+		},
+		"A1FC00010000000000000005": {
+			"explicitFileType": "sourcecode.cpp.cpp",
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"name": "LiveMotion.cpp",
+			"path": "src/LiveMotion.cpp",
+			"sourceTree": "SOURCE_ROOT"
+		},
+		"A1FC00010000000000000006": {
+			"fileRef": "A1FC00010000000000000005",
 			"isa": "PBXBuildFile"
 		}
 	},

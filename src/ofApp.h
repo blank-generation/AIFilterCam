@@ -4,6 +4,7 @@
 #include "ofxGui.h"
 #include "ofxSyphon.h"
 #include "FaceMask.h"
+#include "LiveMotion.h"
 
 #include <atomic>
 #include <condition_variable>
@@ -24,7 +25,9 @@ private:
     void refreshSources();
     void selectSource(int index);
     void selectNextSource();
-    void updateWebcam();
+    bool updateWebcam();
+    bool updateSyphon();
+    void trackMotion();
     bool hasSource() const;
     void startInference();
     void inferenceLoop(std::string modelPath);
@@ -48,10 +51,15 @@ private:
     ofVideoGrabber webcam;
     bool webcamOpen = false;
     ofFbo inputFbo;
+    ofFbo motionFbo;
+    ofPixels motionPixels;
+    LiveMotion motion;
     ofTexture displayTexture;
     ofPixels inputPixels;
     ofPixels currentAiPixels;
     ofPixels previousAiPixels;
+    ofPixels movedCurrentPixels;
+    ofPixels movedPreviousPixels;
     ofPixels displayPixels;
 
     std::vector<ofxSyphonServerDescription> sources;
@@ -68,6 +76,7 @@ private:
     ofParameter<int> steps;
     ofParameter<int> seed;
     ofParameter<float> smoothing;
+    ofParameter<float> liveMotion;
     ofParameter<float> transitionDuration;
     ofParameter<float> transitionWarp;
     ofParameter<int> transitionMode;
