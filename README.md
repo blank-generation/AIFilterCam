@@ -22,6 +22,8 @@ Inspired by [Dcam](https://github.com/keijiro/Dcam) by
 
 Built with C++ and [openFrameworks](https://openframeworks.cc).
 
+*First built in September 2026, reworked and published December 2026.*
+
 ## Why I made it
 
 I write openFrameworks apps and shaders for live visuals, mostly as part of
