@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Build output
+obj/
+bin/*
+!bin/data/
+*.o
+*.d
+
+# Downloaded by setup_coreml.sh
+.coreml-venv/
+bin/data/coreml-sd-turbo-640x384/
+vendor/CoreML/*.dylib
+vendor/CoreML/*.download
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# Local secrets
+.env
+.env.*

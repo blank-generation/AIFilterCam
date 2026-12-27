@@ -1,0 +1,1224 @@
+{
+	"_OFProjectGeneratorVersion": "0.103.0",
+	"archiveVersion": "1",
+	"classes": {},
+	"objectVersion": "54",
+	"objects": {
+		"00077B06-E501-4B8D-9C90-3DC342DAE3FE": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxToggle.cpp",
+			"sourceTree": "<group>"
+		},
+		"02E74DE9-0D49-4A11-9D66-9C40074B2BE8": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "wrapper.framework",
+			"name": "Syphon.framework",
+			"sourceTree": "<group>"
+		},
+		"051E4104-CD5A-485A-99AE-B608B06FBFA0": {
+			"children": [
+				"6E1EDEAE-28DF-434C-B3DE-5A1203F3AFD4",
+				"24B05D18-C90E-47D2-BFA0-A3B8F5264FCF"
+			],
+			"isa": "PBXGroup",
+			"name": "src",
+			"path": "src",
+			"sourceTree": "<group>"
+		},
+		"05C8D06B-3C79-40DB-A0BD-F03A6534819F": {
+			"fileRef": "8A821F6D-0F85-45E8-B163-889DD6B67B4D",
+			"isa": "PBXBuildFile"
+		},
+		"05D38736-E7E6-4556-BB2A-886E2C1368C6": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "PacketListener.h",
+			"sourceTree": "<group>"
+		},
+		"09517822-23D5-4B09-B932-781F40759EAB": {
+			"fileRef": "61E6063E-43CA-40F4-844E-2BE4F518EC76",
+			"isa": "PBXBuildFile"
+		},
+		"0A51ED4E-62F6-474F-8D36-17C9FE6BE03D": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxSlider.cpp",
+			"sourceTree": "<group>"
+		},
+		"0D5BC59E-4C3D-4909-9DB4-AA8DDC50847E": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.objcpp",
+			"name": "SyphonNameboundClient.m",
+			"sourceTree": "<group>"
+		},
+		"0F174B24-B797-4F84-AE27-ACCE45BF7DA8": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxSyphonClient.h",
+			"sourceTree": "<group>"
+		},
+		"131E64C2-700E-4EDD-80FA-0BA8C47CFB9C": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxOscBundle.h",
+			"sourceTree": "<group>"
+		},
+		"169DC4AB-8166-4BDC-BD99-8DB249F29558": {
+			"children": [
+				"B945FE62-29F3-4981-8695-4274D4693BC7",
+				"A13E1461-FA18-4C68-9025-1B7AA2E2E099",
+				"8A821F6D-0F85-45E8-B163-889DD6B67B4D",
+				"131E64C2-700E-4EDD-80FA-0BA8C47CFB9C",
+				"8B226279-2744-4D8F-948F-17CA9CD66F5B",
+				"86D4744E-6D54-43D3-B2E4-26240AC138BF",
+				"F54CCD69-ABD8-4546-A8E3-299DFE15F829",
+				"2120CB37-E545-4FCC-811E-F063E103C49B",
+				"50356625-929C-4F6D-BD4E-40B274721A0A",
+				"66DE674F-8732-405A-80FA-9716CA5D0652",
+				"F90D4CEE-7971-4BC8-81AC-1385F4618624",
+				"B39E042D-87CF-4D65-A182-B4364D5BB668"
+			],
+			"isa": "PBXGroup",
+			"name": "src",
+			"path": "src",
+			"sourceTree": "<group>"
+		},
+		"1714B9A4-9A66-4EC4-9EFC-B48C88FFDC90": {
+			"fileRef": "0A51ED4E-62F6-474F-8D36-17C9FE6BE03D",
+			"isa": "PBXBuildFile"
+		},
+		"191CD6FA2847E21E0085CBB6": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "text.plist.entitlements",
+			"path": "of.entitlements",
+			"sourceTree": "<group>"
+		},
+		"191EF70929D778A400F35F26": {
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "folder",
+			"name": "openFrameworks",
+			"path": "../../../libs/openFrameworks",
+			"sourceTree": "SOURCE_ROOT"
+		},
+		"19B789C429E5AB4A0082E9B8": {
+			"alwaysOutOfDate": "1",
+			"buildActionMask": "2147483647",
+			"files": [],
+			"inputFileListPaths": [],
+			"inputPaths": [],
+			"isa": "PBXShellScriptBuildPhase",
+			"outputFileListPaths": [],
+			"outputPaths": [],
+			"runOnlyForDeploymentPostprocessing": "0",
+			"shellPath": "/bin/sh",
+			"shellScript": "export PATH=\"/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH\"\n\"$OF_PATH/scripts/osx/xcode_project.sh\"\n",
+			"showEnvVarsInLog": "0"
+		},
+		"20CE08E7-A6F9-4D8B-BA97-C8E163722847": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxColorPicker.cpp",
+			"sourceTree": "<group>"
+		},
+		"2120CB37-E545-4FCC-811E-F063E103C49B": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxOscParameterSync.h",
+			"sourceTree": "<group>"
+		},
+		"23021BBE-FBD0-4B08-A7B4-3E03664896DC": {
+			"fileRef": "375619BB-BE89-4CD1-9747-03D8CB4DA6CA",
+			"isa": "PBXBuildFile"
+		},
+		"232CCCA4-681A-43B5-8A5F-2A28C1E537F1": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxColorPicker.h",
+			"sourceTree": "<group>"
+		},
+		"24B05D18-C90E-47D2-BFA0-A3B8F5264FCF": {
+			"children": [
+				"D88750CC-49AD-4D26-9C46-D95F6261FBC0",
+				"68B52017-8B57-4E6F-8749-09D733D73BD9",
+				"FF49D326-4158-45A9-A868-13452DA779B1",
+				"3DB93AE4-248E-4FB7-9923-BBC413EB098E",
+				"569E9446-A0B0-4C49-8603-58BC5F1786BB",
+				"2D43055E-7604-4E3E-B9F5-CF61B8EF4199",
+				"B5105159-1BCF-4222-A4D9-8DA4298C311E",
+				"A1820F6F-BFC8-4200-B077-E34FF51F1FAE",
+				"FED60C24-531E-439D-913E-6FF49ECF047A",
+				"4736F2EC-F68C-4DE2-A59A-19C59DB01BEC",
+				"686BDE41-3B84-4EFE-AD68-172D3771E43D",
+				"CF129895-0D5C-4C53-A443-73C2A79EB44B"
+			],
+			"isa": "PBXGroup",
+			"name": "osc",
+			"path": "osc",
+			"sourceTree": "<group>"
+		},
+		"2CCBD510-7E94-4221-A154-9DB61BAA4EE5": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxSlider.h",
+			"sourceTree": "<group>"
+		},
+		"2D43055E-7604-4E3E-B9F5-CF61B8EF4199": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "OscPacketListener.h",
+			"sourceTree": "<group>"
+		},
+		"3299AB6F-7644-40C4-A22A-65D35F7BC0EF": {
+			"children": [
+				"C9178C02-B4F5-4850-B7A9-F39B07B449A2"
+			],
+			"isa": "PBXGroup",
+			"name": "ofxGui",
+			"path": "ofxGui",
+			"sourceTree": "<group>"
+		},
+		"342D2F00-A71E-4F85-8875-65E41D6F023C": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "UdpSocket.cpp",
+			"sourceTree": "<group>"
+		},
+		"34FECAB9-85FE-433C-BBB7-7A3D600B3105": {
+			"fileRef": "C3864192-2B0B-43CC-9E93-B272C0561DEC",
+			"isa": "PBXBuildFile"
+		},
+		"35DEF5BE-E12E-4A4B-96FB-08FF75481496": {
+			"children": [
+				"3B81C9CA-FB46-467D-8C4D-C08AF5975300"
+			],
+			"isa": "PBXGroup",
+			"name": "libs",
+			"path": "libs",
+			"sourceTree": "<group>"
+		},
+		"375619BB-BE89-4CD1-9747-03D8CB4DA6CA": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxButton.cpp",
+			"sourceTree": "<group>"
+		},
+		"375EF096-75ED-4F69-AC33-A53E7C76D6A4": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxPanel.h",
+			"sourceTree": "<group>"
+		},
+		"376B0AEF-A50F-4897-A382-2FA5AAB39690": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxButton.h",
+			"sourceTree": "<group>"
+		},
+		"38E1AEDA-C659-45BE-9671-56DD39C85E65": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxSyphonServer.h",
+			"sourceTree": "<group>"
+		},
+		"3A0551E5-4733-4C87-A120-FA64F513F7B3": {
+			"fileRef": "FFBAB6C0-F8A4-460A-8F13-2B1A62C87EEE",
+			"isa": "PBXBuildFile"
+		},
+		"3B81C9CA-FB46-467D-8C4D-C08AF5975300": {
+			"children": [
+				"4F655E46-DEA8-4732-BD2C-A46E8D0BB434",
+				"A790BA40-70D5-40A9-84D5-922556A70B94"
+			],
+			"isa": "PBXGroup",
+			"name": "Syphon",
+			"path": "Syphon",
+			"sourceTree": "<group>"
+		},
+		"3DB93AE4-248E-4FB7-9923-BBC413EB098E": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "OscOutboundPacketStream.cpp",
+			"sourceTree": "<group>"
+		},
+		"3F9C7CEC-95E8-493D-A2C5-3EC2D5FBA2F5": {
+			"fileRef": "F54CCD69-ABD8-4546-A8E3-299DFE15F829",
+			"isa": "PBXBuildFile"
+		},
+		"40DCDC57-CD06-42E1-908C-3B0D5033FF62": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "IpEndpointName.h",
+			"sourceTree": "<group>"
+		},
+		"4736F2EC-F68C-4DE2-A59A-19C59DB01BEC": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "OscReceivedElements.h",
+			"sourceTree": "<group>"
+		},
+		"47E3AAC7-1973-4264-8513-C8E517EF2898": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxGui.h",
+			"sourceTree": "<group>"
+		},
+		"4B1DD836-01E1-4A9D-8DDF-46BB130E7903": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxSliderGroup.h",
+			"sourceTree": "<group>"
+		},
+		"4F655E46-DEA8-4732-BD2C-A46E8D0BB434": {
+			"children": [
+				"669D4DAE-DC41-4381-98CB-17663079B795",
+				"0D5BC59E-4C3D-4909-9DB4-AA8DDC50847E"
+			],
+			"isa": "PBXGroup",
+			"name": "src",
+			"path": "src",
+			"sourceTree": "<group>"
+		},
+		"50356625-929C-4F6D-BD4E-40B274721A0A": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxOscReceiver.cpp",
+			"sourceTree": "<group>"
+		},
+		"51FDFD72-B5C4-4A4F-AF25-422DD8271303": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxSyphon.h",
+			"sourceTree": "<group>"
+		},
+		"52475608-2A97-4B31-A592-6DCF302373F7": {
+			"children": [
+				"35DEF5BE-E12E-4A4B-96FB-08FF75481496",
+				"DCE52B2D-FC73-4DFE-8626-B334163E1AD9"
+			],
+			"isa": "PBXGroup",
+			"name": "ofxSyphon",
+			"path": "ofxSyphon",
+			"sourceTree": "<group>"
+		},
+		"569E9446-A0B0-4C49-8603-58BC5F1786BB": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "OscOutboundPacketStream.h",
+			"sourceTree": "<group>"
+		},
+		"57EC1FC3-A59C-42A4-A3C5-03A6141E1FC1": {
+			"fileRef": "72A3EEE0-E437-463D-8CB9-216BF488BC4F",
+			"isa": "PBXBuildFile"
+		},
+		"5DD82C5E-2D36-4CDD-8F37-B2432D5554AC": {
+			"fileRef": "B5105159-1BCF-4222-A4D9-8DA4298C311E",
+			"isa": "PBXBuildFile"
+		},
+		"5FFB47EE-05BD-4678-BCC1-F4277E0862DC": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.objcpp",
+			"name": "ofxSyphonServerDirectory.mm",
+			"sourceTree": "<group>"
+		},
+		"61150539-68A0-4460-BC83-9DF5551429B9": {
+			"fileRef": "6AA709C6-358D-447B-BFFE-09E083E5FC49",
+			"isa": "PBXBuildFile"
+		},
+		"618727FA-8F60-41C3-9FE2-862825A19A12": {
+			"children": [
+				"6B70BC13-04C8-4511-BC2B-B666E1D34855"
+			],
+			"isa": "PBXGroup",
+			"name": "libs",
+			"path": "libs",
+			"sourceTree": "<group>"
+		},
+		"61E6063E-43CA-40F4-844E-2BE4F518EC76": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "IpEndpointName.cpp",
+			"sourceTree": "<group>"
+		},
+		"64C0126B-3C00-42A6-932C-C501C23DEEB6": {
+			"fileRef": "20CE08E7-A6F9-4D8B-BA97-C8E163722847",
+			"isa": "PBXBuildFile"
+		},
+		"65AB16DE-413A-4E14-B5CF-F0D8AEABA0F7": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxPanel.cpp",
+			"sourceTree": "<group>"
+		},
+		"669D4DAE-DC41-4381-98CB-17663079B795": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "SyphonNameboundClient.h",
+			"sourceTree": "<group>"
+		},
+		"66DE674F-8732-405A-80FA-9716CA5D0652": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxOscReceiver.h",
+			"sourceTree": "<group>"
+		},
+		"686BDE41-3B84-4EFE-AD68-172D3771E43D": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "OscTypes.cpp",
+			"sourceTree": "<group>"
+		},
+		"68B52017-8B57-4E6F-8749-09D733D73BD9": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "OscException.h",
+			"sourceTree": "<group>"
+		},
+		"6AA709C6-358D-447B-BFFE-09E083E5FC49": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.objcpp",
+			"name": "ofxSyphonClient.mm",
+			"sourceTree": "<group>"
+		},
+		"6B70BC13-04C8-4511-BC2B-B666E1D34855": {
+			"children": [
+				"051E4104-CD5A-485A-99AE-B608B06FBFA0"
+			],
+			"isa": "PBXGroup",
+			"name": "oscpack",
+			"path": "oscpack",
+			"sourceTree": "<group>"
+		},
+		"6D134D83-C53B-489A-B101-490CB516C147": {
+			"fileRef": "02E74DE9-0D49-4A11-9D66-9C40074B2BE8",
+			"isa": "PBXBuildFile"
+		},
+		"6E1EDEAE-28DF-434C-B3DE-5A1203F3AFD4": {
+			"children": [
+				"61E6063E-43CA-40F4-844E-2BE4F518EC76",
+				"40DCDC57-CD06-42E1-908C-3B0D5033FF62",
+				"F9804E19-05BF-440F-9E20-453A6B7E53B5",
+				"05D38736-E7E6-4556-BB2A-886E2C1368C6",
+				"AE804687-B4CF-426A-91CA-5809C4757055",
+				"CFC18AB2-4720-4CE2-911A-720F71A32AB2",
+				"8DF85798-87C5-4118-8B4F-3C06DB39CCE2"
+			],
+			"isa": "PBXGroup",
+			"name": "ip",
+			"path": "ip",
+			"sourceTree": "<group>"
+		},
+		"72A3EEE0-E437-463D-8CB9-216BF488BC4F": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.objcpp",
+			"name": "ofxSyphonServer.mm",
+			"sourceTree": "<group>"
+		},
+		"76A90FA2-FF10-4EAC-B355-393025C703EB": {
+			"fileRef": "D1386EB7-CEC3-4A82-8BB5-F7A485393154",
+			"isa": "PBXBuildFile"
+		},
+		"7E148B8A-3BDA-4850-B127-F4609501F3E9": {
+			"children": [
+				"02E74DE9-0D49-4A11-9D66-9C40074B2BE8"
+			],
+			"isa": "PBXGroup",
+			"name": "osx",
+			"path": "osx",
+			"sourceTree": "<group>"
+		},
+		"7F601607-EE92-4A2B-AA7E-D7A9242CD23A": {
+			"fileRef": "65AB16DE-413A-4E14-B5CF-F0D8AEABA0F7",
+			"isa": "PBXBuildFile"
+		},
+		"8022C554-764A-4B22-97E0-77C7185AF1EE": {
+			"fileRef": "F90D4CEE-7971-4BC8-81AC-1385F4618624",
+			"isa": "PBXBuildFile"
+		},
+		"849FD362-EBA4-4F3C-B0E9-56A69E57A554": {
+			"fileRef": "C321AB83-9367-41B4-9906-CBEA3F8B5660",
+			"isa": "PBXBuildFile"
+		},
+		"86D4744E-6D54-43D3-B2E4-26240AC138BF": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxOscMessage.h",
+			"sourceTree": "<group>"
+		},
+		"89ACC42B-EC12-4567-A432-EEB7BD4606F5": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxSyphonNSObject.hpp",
+			"sourceTree": "<group>"
+		},
+		"8A821F6D-0F85-45E8-B163-889DD6B67B4D": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxOscBundle.cpp",
+			"sourceTree": "<group>"
+		},
+		"8B226279-2744-4D8F-948F-17CA9CD66F5B": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxOscMessage.cpp",
+			"sourceTree": "<group>"
+		},
+		"8DF85798-87C5-4118-8B4F-3C06DB39CCE2": {
+			"children": [
+				"EF2DB7CE-CCD5-4E44-BA1C-9B77675F10A3",
+				"342D2F00-A71E-4F85-8875-65E41D6F023C"
+			],
+			"isa": "PBXGroup",
+			"name": "posix",
+			"path": "posix",
+			"sourceTree": "<group>"
+		},
+		"922A0976-6AF5-4BEA-88CA-4EAA69E06A13": {
+			"fileRef": "B1DDD818-6513-45B3-A03C-B3CA716A48EB",
+			"isa": "PBXBuildFile"
+		},
+		"972E661B-BC66-4F16-AAE8-77CCFAF7CBE3": {
+			"fileRef": "3DB93AE4-248E-4FB7-9923-BBC413EB098E",
+			"isa": "PBXBuildFile"
+		},
+		"977E0CB2-DCAD-4BB8-BAE9-AE3B512E8DB5": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxGuiUtils.h",
+			"sourceTree": "<group>"
+		},
+		"991B987C-E3D4-4A49-97F7-4A29DA99DE24": {
+			"fileRef": "00077B06-E501-4B8D-9C90-3DC342DAE3FE",
+			"isa": "PBXBuildFile"
+		},
+		"997F309E-F995-45DB-BE26-57438C8A0221": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxInputField.h",
+			"sourceTree": "<group>"
+		},
+		"A13E1461-FA18-4C68-9025-1B7AA2E2E099": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxOscArg.h",
+			"sourceTree": "<group>"
+		},
+		"A1820F6F-BFC8-4200-B077-E34FF51F1FAE": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "OscPrintReceivedElements.h",
+			"sourceTree": "<group>"
+		},
+		"A2CA3DA7-3F31-479A-8C34-76EB9DDCC5CD": {
+			"fileRef": "5FFB47EE-05BD-4678-BCC1-F4277E0862DC",
+			"isa": "PBXBuildFile"
+		},
+		"A790BA40-70D5-40A9-84D5-922556A70B94": {
+			"children": [
+				"7E148B8A-3BDA-4850-B127-F4609501F3E9"
+			],
+			"isa": "PBXGroup",
+			"name": "lib",
+			"path": "lib",
+			"sourceTree": "<group>"
+		},
+		"A8ACD1B4-F80A-4FBC-BC5B-5E3509F8A766": {
+			"fileRef": "0D5BC59E-4C3D-4909-9DB4-AA8DDC50847E",
+			"isa": "PBXBuildFile"
+		},
+		"AE804687-B4CF-426A-91CA-5809C4757055": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "TimerListener.h",
+			"sourceTree": "<group>"
+		},
+		"AE96770B-9595-4F0D-8D5E-E6D938378FAF": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxToggle.h",
+			"sourceTree": "<group>"
+		},
+		"B1DDD818-6513-45B3-A03C-B3CA716A48EB": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxInputField.cpp",
+			"sourceTree": "<group>"
+		},
+		"B39E042D-87CF-4D65-A182-B4364D5BB668": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxOscSender.h",
+			"sourceTree": "<group>"
+		},
+		"B5105159-1BCF-4222-A4D9-8DA4298C311E": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "OscPrintReceivedElements.cpp",
+			"sourceTree": "<group>"
+		},
+		"B945FE62-29F3-4981-8695-4274D4693BC7": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxOsc.h",
+			"sourceTree": "<group>"
+		},
+		"B99D1233-0A58-4FAD-B9AA-C4096D4C15AE": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxLabel.h",
+			"sourceTree": "<group>"
+		},
+		"BB4B014C10F69532006C3DED": {
+			"children": [
+				"DDC41E62-E117-405B-9316-0B357A360BB6",
+				"52475608-2A97-4B31-A592-6DCF302373F7",
+				"3299AB6F-7644-40C4-A22A-65D35F7BC0EF"
+			],
+			"isa": "PBXGroup",
+			"name": "addons",
+			"path": "../../../addons",
+			"sourceTree": "SOURCE_ROOT"
+		},
+		"BC9E1A18-E37E-4DB4-90B0-EE8C36AF81F5": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxLabel.cpp",
+			"sourceTree": "<group>"
+		},
+		"BCD3F39B-FFD8-4CA5-B910-7E9A4004313B": {
+			"fileRef": "50356625-929C-4F6D-BD4E-40B274721A0A",
+			"isa": "PBXBuildFile"
+		},
+		"C03E1A2E-1FD7-43FB-AAFF-49AC66DDBDCC": {
+			"fileRef": "BC9E1A18-E37E-4DB4-90B0-EE8C36AF81F5",
+			"isa": "PBXBuildFile"
+		},
+		"C321AB83-9367-41B4-9906-CBEA3F8B5660": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxSliderGroup.cpp",
+			"sourceTree": "<group>"
+		},
+		"C3864192-2B0B-43CC-9E93-B272C0561DEC": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.objcpp",
+			"name": "ofxSyphonNSObject.mm",
+			"sourceTree": "<group>"
+		},
+		"C739B28B-67DB-4141-A1AB-2357B9423289": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxBaseGui.h",
+			"sourceTree": "<group>"
+		},
+		"C82F1271-5C9E-4883-A8B8-66E1779C9CC2": {
+			"fileRef": "EF2DB7CE-CCD5-4E44-BA1C-9B77675F10A3",
+			"isa": "PBXBuildFile"
+		},
+		"C86B06F9-D44F-4E50-92EF-7F06298C378B": {
+			"fileRef": "8B226279-2744-4D8F-948F-17CA9CD66F5B",
+			"isa": "PBXBuildFile"
+		},
+		"C879FB9D-FB08-4353-849C-80AE7945A6F9": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "folder",
+			"name": "data",
+			"path": "bin/data",
+			"sourceTree": "SOURCE_ROOT"
+		},
+		"C9178C02-B4F5-4850-B7A9-F39B07B449A2": {
+			"children": [
+				"D1386EB7-CEC3-4A82-8BB5-F7A485393154",
+				"C739B28B-67DB-4141-A1AB-2357B9423289",
+				"375619BB-BE89-4CD1-9747-03D8CB4DA6CA",
+				"376B0AEF-A50F-4897-A382-2FA5AAB39690",
+				"20CE08E7-A6F9-4D8B-BA97-C8E163722847",
+				"232CCCA4-681A-43B5-8A5F-2A28C1E537F1",
+				"47E3AAC7-1973-4264-8513-C8E517EF2898",
+				"FFBAB6C0-F8A4-460A-8F13-2B1A62C87EEE",
+				"EE59777D-B6CD-4B11-91A1-FAE38772C50E",
+				"977E0CB2-DCAD-4BB8-BAE9-AE3B512E8DB5",
+				"B1DDD818-6513-45B3-A03C-B3CA716A48EB",
+				"997F309E-F995-45DB-BE26-57438C8A0221",
+				"BC9E1A18-E37E-4DB4-90B0-EE8C36AF81F5",
+				"B99D1233-0A58-4FAD-B9AA-C4096D4C15AE",
+				"65AB16DE-413A-4E14-B5CF-F0D8AEABA0F7",
+				"375EF096-75ED-4F69-AC33-A53E7C76D6A4",
+				"0A51ED4E-62F6-474F-8D36-17C9FE6BE03D",
+				"2CCBD510-7E94-4221-A154-9DB61BAA4EE5",
+				"C321AB83-9367-41B4-9906-CBEA3F8B5660",
+				"4B1DD836-01E1-4A9D-8DDF-46BB130E7903",
+				"00077B06-E501-4B8D-9C90-3DC342DAE3FE",
+				"AE96770B-9595-4F0D-8D5E-E6D938378FAF"
+			],
+			"isa": "PBXGroup",
+			"name": "src",
+			"path": "src",
+			"sourceTree": "<group>"
+		},
+		"CE140BF8-BB20-4930-993D-AF457587670E": {
+			"fileRef": "686BDE41-3B84-4EFE-AD68-172D3771E43D",
+			"isa": "PBXBuildFile"
+		},
+		"CECD3EEA-C329-4DE1-8D31-67AE8E7AE4B5": {
+			"fileRef": "342D2F00-A71E-4F85-8875-65E41D6F023C",
+			"isa": "PBXBuildFile"
+		},
+		"CF129895-0D5C-4C53-A443-73C2A79EB44B": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "OscTypes.h",
+			"sourceTree": "<group>"
+		},
+		"CFC18AB2-4720-4CE2-911A-720F71A32AB2": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "UdpSocket.h",
+			"sourceTree": "<group>"
+		},
+		"D1386EB7-CEC3-4A82-8BB5-F7A485393154": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxBaseGui.cpp",
+			"sourceTree": "<group>"
+		},
+		"D1852B8E-7C22-4FB4-88DA-300B7E9B274A": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxSyphonServerDirectory.h",
+			"sourceTree": "<group>"
+		},
+		"D88750CC-49AD-4D26-9C46-D95F6261FBC0": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "MessageMappingOscPacketListener.h",
+			"sourceTree": "<group>"
+		},
+		"DB7854A8-33DA-41FF-BD75-5EB33D919C6C": {
+			"fileRef": "02E74DE9-0D49-4A11-9D66-9C40074B2BE8",
+			"isa": "PBXBuildFile",
+			"settings": {
+				"ATTRIBUTES": [
+					"CodeSignOnCopy"
+				]
+			}
+		},
+		"DCE52B2D-FC73-4DFE-8626-B334163E1AD9": {
+			"children": [
+				"51FDFD72-B5C4-4A4F-AF25-422DD8271303",
+				"0F174B24-B797-4F84-AE27-ACCE45BF7DA8",
+				"6AA709C6-358D-447B-BFFE-09E083E5FC49",
+				"89ACC42B-EC12-4567-A432-EEB7BD4606F5",
+				"C3864192-2B0B-43CC-9E93-B272C0561DEC",
+				"38E1AEDA-C659-45BE-9671-56DD39C85E65",
+				"72A3EEE0-E437-463D-8CB9-216BF488BC4F",
+				"D1852B8E-7C22-4FB4-88DA-300B7E9B274A",
+				"5FFB47EE-05BD-4678-BCC1-F4277E0862DC"
+			],
+			"isa": "PBXGroup",
+			"name": "src",
+			"path": "src",
+			"sourceTree": "<group>"
+		},
+		"DDC41E62-E117-405B-9316-0B357A360BB6": {
+			"children": [
+				"618727FA-8F60-41C3-9FE2-862825A19A12",
+				"169DC4AB-8166-4BDC-BD99-8DB249F29558"
+			],
+			"isa": "PBXGroup",
+			"name": "ofxOsc",
+			"path": "ofxOsc",
+			"sourceTree": "<group>"
+		},
+		"E42962A92163ECCD00A6A9E2": {
+			"alwaysOutOfDate": "1",
+			"buildActionMask": "2147483647",
+			"files": [],
+			"inputPaths": [],
+			"isa": "PBXShellScriptBuildPhase",
+			"name": "Run Script — Compile OF",
+			"outputPaths": [],
+			"runOnlyForDeploymentPostprocessing": "0",
+			"shellPath": "/bin/sh",
+			"shellScript": "$OF_CORE_BUILD_COMMAND\n",
+			"showEnvVarsInLog": "0"
+		},
+		"E4A5B60F29BAAAE400C2D356": {
+			"buildActionMask": "2147483647",
+			"dstPath": "",
+			"dstSubfolderSpec": "6",
+			"files": [],
+			"isa": "PBXCopyFilesBuildPhase",
+			"runOnlyForDeploymentPostprocessing": "0"
+		},
+		"E4B69B4A0A3A1720003C02F2": {
+			"children": [
+				"191CD6FA2847E21E0085CBB6",
+				"E4B6FCAD0C3E899E008CF71C",
+				"E4EB6923138AFD0F00A09F29",
+				"E4B69E1C0A3A1BDC003C02F2",
+				"191EF70929D778A400F35F26",
+				"BB4B014C10F69532006C3DED",
+				"E4B69B5B0A3A1756003C02F2",
+				"C879FB9D-FB08-4353-849C-80AE7945A6F9"
+			],
+			"isa": "PBXGroup",
+			"sourceTree": "<group>"
+		},
+		"E4B69B4C0A3A1720003C02F2": {
+			"attributes": {
+				"BuildIndependentTargetsInParallel": "YES",
+				"LastUpgradeCheck": "1540"
+			},
+			"buildConfigurationList": "E4B69B4D0A3A1720003C02F2",
+			"compatibilityVersion": "Xcode 3.2",
+			"developmentRegion": "en",
+			"hasScannedForEncodings": "0",
+			"isa": "PBXProject",
+			"knownRegions": [
+				"en",
+				"Base"
+			],
+			"mainGroup": "E4B69B4A0A3A1720003C02F2",
+			"productRefGroup": "E4B69B4A0A3A1720003C02F2",
+			"projectDirPath": "",
+			"projectRoot": "",
+			"targets": [
+				"E4B69B5A0A3A1756003C02F2"
+			]
+		},
+		"E4B69B4D0A3A1720003C02F2": {
+			"buildConfigurations": [
+				"E4B69B4E0A3A1720003C02F2",
+				"E4B69B4F0A3A1720003C02F2"
+			],
+			"defaultConfigurationIsVisible": "0",
+			"defaultConfigurationName": "Release",
+			"isa": "XCConfigurationList"
+		},
+		"E4B69B4E0A3A1720003C02F2": {
+			"baseConfigurationReference": "E4EB6923138AFD0F00A09F29",
+			"buildSettings": {
+				"CODE_SIGN_ENTITLEMENTS": "of.entitlements",
+				"COPY_PHASE_STRIP": "NO",
+				"ENABLE_TESTABILITY": "YES",
+				"GCC_OPTIMIZATION_LEVEL": "0",
+				"GCC_WARN_UNUSED_VARIABLE": "NO",
+				"HEADER_SEARCH_PATHS": [
+					"$(OF_CORE_HEADERS)",
+					"src"
+				],
+				"OTHER_CPLUSPLUSFLAGS": "-D__MACOSX_CORE__"
+			},
+			"isa": "XCBuildConfiguration",
+			"name": "Debug"
+		},
+		"E4B69B4F0A3A1720003C02F2": {
+			"baseConfigurationReference": "E4EB6923138AFD0F00A09F29",
+			"buildSettings": {
+				"CODE_SIGN_ENTITLEMENTS": "of.entitlements",
+				"COPY_PHASE_STRIP": "YES",
+				"GCC_OPTIMIZATION_LEVEL": "3",
+				"GCC_UNROLL_LOOPS": "YES",
+				"HEADER_SEARCH_PATHS": [
+					"$(OF_CORE_HEADERS)",
+					"src"
+				],
+				"OTHER_CPLUSPLUSFLAGS": "-D__MACOSX_CORE__"
+			},
+			"isa": "XCBuildConfiguration",
+			"name": "Release"
+		},
+		"E4B69B580A3A1756003C02F2": {
+			"buildActionMask": "2147483647",
+			"files": [
+				"E4B69E200A3A1BDC003C02F2",
+				"E4B69E210A3A1BDC003C02F2",
+				"09517822-23D5-4B09-B932-781F40759EAB",
+				"C82F1271-5C9E-4883-A8B8-66E1779C9CC2",
+				"CECD3EEA-C329-4DE1-8D31-67AE8E7AE4B5",
+				"972E661B-BC66-4F16-AAE8-77CCFAF7CBE3",
+				"5DD82C5E-2D36-4CDD-8F37-B2432D5554AC",
+				"FF8202D3-F9A3-4034-90B3-E9550D66D7E7",
+				"CE140BF8-BB20-4930-993D-AF457587670E",
+				"05C8D06B-3C79-40DB-A0BD-F03A6534819F",
+				"C86B06F9-D44F-4E50-92EF-7F06298C378B",
+				"3F9C7CEC-95E8-493D-A2C5-3EC2D5FBA2F5",
+				"BCD3F39B-FFD8-4CA5-B910-7E9A4004313B",
+				"8022C554-764A-4B22-97E0-77C7185AF1EE",
+				"A8ACD1B4-F80A-4FBC-BC5B-5E3509F8A766",
+				"61150539-68A0-4460-BC83-9DF5551429B9",
+				"34FECAB9-85FE-433C-BBB7-7A3D600B3105",
+				"57EC1FC3-A59C-42A4-A3C5-03A6141E1FC1",
+				"A2CA3DA7-3F31-479A-8C34-76EB9DDCC5CD",
+				"76A90FA2-FF10-4EAC-B355-393025C703EB",
+				"23021BBE-FBD0-4B08-A7B4-3E03664896DC",
+				"64C0126B-3C00-42A6-932C-C501C23DEEB6",
+				"3A0551E5-4733-4C87-A120-FA64F513F7B3",
+				"922A0976-6AF5-4BEA-88CA-4EAA69E06A13",
+				"C03E1A2E-1FD7-43FB-AAFF-49AC66DDBDCC",
+				"7F601607-EE92-4A2B-AA7E-D7A9242CD23A",
+				"1714B9A4-9A66-4EC4-9EFC-B48C88FFDC90",
+				"849FD362-EBA4-4F3C-B0E9-56A69E57A554",
+				"991B987C-E3D4-4A49-97F7-4A29DA99DE24"
+			],
+			"isa": "PBXSourcesBuildPhase",
+			"runOnlyForDeploymentPostprocessing": "0"
+		},
+		"E4B69B590A3A1756003C02F2": {
+			"buildActionMask": "2147483647",
+			"files": [
+				"6D134D83-C53B-489A-B101-490CB516C147"
+			],
+			"isa": "PBXFrameworksBuildPhase",
+			"runOnlyForDeploymentPostprocessing": "0"
+		},
+		"E4B69B5A0A3A1756003C02F2": {
+			"buildConfigurationList": "E4B69B5F0A3A1757003C02F2",
+			"buildPhases": [
+				"E42962A92163ECCD00A6A9E2",
+				"E4B69B580A3A1756003C02F2",
+				"E4B69B590A3A1756003C02F2",
+				"E4C2427710CC5ABF004149E2",
+				"E4A5B60F29BAAAE400C2D356",
+				"19B789C429E5AB4A0082E9B8"
+			],
+			"buildRules": [],
+			"dependencies": [],
+			"isa": "PBXNativeTarget",
+			"name": "AIFilterCam",
+			"productName": "myOFApp",
+			"productReference": "E4B69B5B0A3A1756003C02F2",
+			"productType": "com.apple.product-type.application"
+		},
+		"E4B69B5B0A3A1756003C02F2": {
+			"explicitFileType": "wrapper.application",
+			"includeInIndex": "0",
+			"isa": "PBXFileReference",
+			"path": "AIFilterCamDebug.app",
+			"sourceTree": "BUILT_PRODUCTS_DIR"
+		},
+		"E4B69B5F0A3A1757003C02F2": {
+			"buildConfigurations": [
+				"E4B69B600A3A1757003C02F2",
+				"E4B69B610A3A1757003C02F2"
+			],
+			"defaultConfigurationIsVisible": "0",
+			"defaultConfigurationName": "Release",
+			"isa": "XCConfigurationList"
+		},
+		"E4B69B600A3A1757003C02F2": {
+			"baseConfigurationReference": "E4EB6923138AFD0F00A09F29",
+			"buildSettings": {
+				"ARCHS": "$(ARCHS_STANDARD)",
+				"COPY_PHASE_STRIP": "NO",
+				"FRAMEWORK_SEARCH_PATHS": [
+					"$(inherited)",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx"
+				],
+				"GCC_DYNAMIC_NO_PIC": "NO",
+				"HEADER_SEARCH_PATHS": [
+					"$(OF_CORE_HEADERS)",
+					"src",
+					"src",
+					"../../../addons/ofxOsc/libs",
+					"../../../addons/ofxOsc/libs/oscpack",
+					"../../../addons/ofxOsc/libs/oscpack/src",
+					"../../../addons/ofxOsc/libs/oscpack/src/ip",
+					"../../../addons/ofxOsc/libs/oscpack/src/ip/posix",
+					"../../../addons/ofxOsc/libs/oscpack/src/osc",
+					"../../../addons/ofxOsc/src",
+					"../../../addons/ofxSyphon/libs",
+					"../../../addons/ofxSyphon/libs/Syphon",
+					"../../../addons/ofxSyphon/libs/Syphon/lib",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Headers",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Headers",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Headers",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Modules",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Modules",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Modules",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources/en.lproj",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources/en.lproj",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources/en.lproj",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/_CodeSignature",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/_CodeSignature",
+					"../../../addons/ofxSyphon/libs/Syphon/src",
+					"../../../addons/ofxSyphon/src",
+					"../../../addons/ofxGui/src"
+				],
+				"LIBRARY_SEARCH_PATHS": "$(inherited)",
+				"OTHER_CFLAGS": [
+					"-F../../../addons/ofxSyphon/libs/Syphon/lib/osx/"
+				],
+				"OTHER_LDFLAGS": [
+					"$(OF_CORE_LIBS)",
+					"$(OF_CORE_FRAMEWORKS)",
+					"$(LIB_OF_DEBUG)",
+					"-F../../../addons/ofxSyphon/libs/Syphon/lib/osx/",
+					"-framework",
+					"Syphon"
+				]
+			},
+			"isa": "XCBuildConfiguration",
+			"name": "Debug"
+		},
+		"E4B69B610A3A1757003C02F2": {
+			"baseConfigurationReference": "E4EB6923138AFD0F00A09F29",
+			"buildSettings": {
+				"ARCHS": "$(ARCHS_STANDARD)",
+				"COPY_PHASE_STRIP": "YES",
+				"FRAMEWORK_SEARCH_PATHS": [
+					"$(inherited)",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx"
+				],
+				"HEADER_SEARCH_PATHS": [
+					"$(OF_CORE_HEADERS)",
+					"src",
+					"src",
+					"../../../addons/ofxOsc/libs",
+					"../../../addons/ofxOsc/libs/oscpack",
+					"../../../addons/ofxOsc/libs/oscpack/src",
+					"../../../addons/ofxOsc/libs/oscpack/src/ip",
+					"../../../addons/ofxOsc/libs/oscpack/src/ip/posix",
+					"../../../addons/ofxOsc/libs/oscpack/src/osc",
+					"../../../addons/ofxOsc/src",
+					"../../../addons/ofxSyphon/libs",
+					"../../../addons/ofxSyphon/libs/Syphon",
+					"../../../addons/ofxSyphon/libs/Syphon/lib",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Headers",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Headers",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Headers",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Modules",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Modules",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Modules",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources/en.lproj",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources/en.lproj",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/Resources/en.lproj",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/_CodeSignature",
+					"../../../addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework/Versions/A/_CodeSignature",
+					"../../../addons/ofxSyphon/libs/Syphon/src",
+					"../../../addons/ofxSyphon/src",
+					"../../../addons/ofxGui/src"
+				],
+				"LIBRARY_SEARCH_PATHS": "$(inherited)",
+				"OTHER_CFLAGS": [
+					"-F../../../addons/ofxSyphon/libs/Syphon/lib/osx/"
+				],
+				"OTHER_LDFLAGS": [
+					"$(OF_CORE_LIBS)",
+					"$(OF_CORE_FRAMEWORKS)",
+					"$(LIB_OF_RELEASE)",
+					"-F../../../addons/ofxSyphon/libs/Syphon/lib/osx/",
+					"-framework",
+					"Syphon"
+				],
+				"baseConfigurationReference": "E4EB6923138AFD0F00A09F29"
+			},
+			"isa": "XCBuildConfiguration",
+			"name": "Release"
+		},
+		"E4B69E1C0A3A1BDC003C02F2": {
+			"children": [
+				"E4B69E1D0A3A1BDC003C02F2",
+				"E4B69E1E0A3A1BDC003C02F2",
+				"E4B69E1F0A3A1BDC003C02F2"
+			],
+			"isa": "PBXGroup",
+			"path": "src",
+			"sourceTree": "SOURCE_ROOT"
+		},
+		"E4B69E1D0A3A1BDC003C02F2": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "main.cpp",
+			"path": "src/main.cpp",
+			"sourceTree": "SOURCE_ROOT"
+		},
+		"E4B69E1E0A3A1BDC003C02F2": {
+			"explicitFileType": "sourcecode.cpp.cpp",
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"name": "ofApp.cpp",
+			"path": "src/ofApp.cpp",
+			"sourceTree": "SOURCE_ROOT"
+		},
+		"E4B69E1F0A3A1BDC003C02F2": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.c.h",
+			"name": "ofApp.h",
+			"path": "src/ofApp.h",
+			"sourceTree": "SOURCE_ROOT"
+		},
+		"E4B69E200A3A1BDC003C02F2": {
+			"fileRef": "E4B69E1D0A3A1BDC003C02F2",
+			"isa": "PBXBuildFile"
+		},
+		"E4B69E210A3A1BDC003C02F2": {
+			"fileRef": "E4B69E1E0A3A1BDC003C02F2",
+			"isa": "PBXBuildFile"
+		},
+		"E4B6FCAD0C3E899E008CF71C": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "text.plist.xml",
+			"path": "openFrameworks-Info.plist",
+			"sourceTree": "<group>"
+		},
+		"E4C2427710CC5ABF004149E2": {
+			"buildActionMask": "2147483647",
+			"dstPath": "",
+			"dstSubfolderSpec": "10",
+			"files": [
+				"DB7854A8-33DA-41FF-BD75-5EB33D919C6C"
+			],
+			"isa": "PBXCopyFilesBuildPhase",
+			"runOnlyForDeploymentPostprocessing": "0"
+		},
+		"E4EB6923138AFD0F00A09F29": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "text.xcconfig",
+			"path": "Project.xcconfig",
+			"sourceTree": "<group>"
+		},
+		"EE59777D-B6CD-4B11-91A1-FAE38772C50E": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "ofxGuiGroup.h",
+			"sourceTree": "<group>"
+		},
+		"EF2DB7CE-CCD5-4E44-BA1C-9B77675F10A3": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "NetworkingUtils.cpp",
+			"sourceTree": "<group>"
+		},
+		"F54CCD69-ABD8-4546-A8E3-299DFE15F829": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxOscParameterSync.cpp",
+			"sourceTree": "<group>"
+		},
+		"F90D4CEE-7971-4BC8-81AC-1385F4618624": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxOscSender.cpp",
+			"sourceTree": "<group>"
+		},
+		"F9804E19-05BF-440F-9E20-453A6B7E53B5": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "NetworkingUtils.h",
+			"sourceTree": "<group>"
+		},
+		"FED60C24-531E-439D-913E-6FF49ECF047A": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "OscReceivedElements.cpp",
+			"sourceTree": "<group>"
+		},
+		"FF49D326-4158-45A9-A868-13452DA779B1": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.h",
+			"name": "OscHostEndianness.h",
+			"sourceTree": "<group>"
+		},
+		"FF8202D3-F9A3-4034-90B3-E9550D66D7E7": {
+			"fileRef": "FED60C24-531E-439D-913E-6FF49ECF047A",
+			"isa": "PBXBuildFile"
+		},
+		"FFBAB6C0-F8A4-460A-8F13-2B1A62C87EEE": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.cpp.cpp",
+			"name": "ofxGuiGroup.cpp",
+			"sourceTree": "<group>"
+		}
+	},
+	"rootObject": "E4B69B4C0A3A1720003C02F2"
+}
