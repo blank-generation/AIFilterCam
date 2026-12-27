@@ -6,6 +6,7 @@ ROOT="${0:A:h}"
 PLUGIN_DIR="$ROOT/vendor/CoreML"
 PLUGIN="$PLUGIN_DIR/libStableDiffusionPlugin.dylib"
 MODEL_DIR="$ROOT/bin/data/coreml-sd-turbo-640x384"
+LIVE_DIR="$ROOT/bin/data/sd-turbo-live"
 VENV_DIR="$ROOT/.coreml-venv"
 
 # To update the plugin, change the commit and the checksum together.
@@ -41,7 +42,7 @@ fi
 PYTHON="$VENV_DIR/bin/python"
 "$PYTHON" -m pip install --quiet "huggingface-hub<2"
 
-print "Downloading the SD-Turbo model (about 2.4 GB)..."
+print "Downloading the SD-Turbo model (about 2.2 GB)..."
 MODEL_DIR="$MODEL_DIR" MODEL_REVISION="$MODEL_REVISION" "$PYTHON" - <<'PY'
 import os
 from huggingface_hub import snapshot_download
@@ -53,12 +54,20 @@ snapshot_download(
     allow_patterns=[
         "original/compiled/TextEncoder.mlmodelc/**",
         "original/compiled/Unet.mlmodelc/**",
-        "original/compiled/VAEDecoder.mlmodelc/**",
-        "original/compiled/VAEEncoder.mlmodelc/**",
         "original/compiled/merges.txt",
         "original/compiled/vocab.json",
     ],
 )
 PY
+
+# The app loads this folder: SD-Turbo with the much faster TAESD image encoder
+# and decoder from models/taesd in place of the originals.
+/bin/mkdir -p "$LIVE_DIR"
+for file in Unet.mlmodelc TextEncoder.mlmodelc merges.txt vocab.json; do
+    /bin/ln -sfn "../coreml-sd-turbo-640x384/original/compiled/$file" "$LIVE_DIR/$file"
+done
+for file in VAEEncoder.mlmodelc VAEDecoder.mlmodelc; do
+    /bin/ln -sfn "../../../models/taesd/$file" "$LIVE_DIR/$file"
+done
 
 print "Core ML SD-Turbo is ready."

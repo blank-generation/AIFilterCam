@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
-#include <cstring>
 
 extern "C" {
 void * SDCreate(const char * resourcePath, int computeUnits);
@@ -19,6 +18,8 @@ namespace {
 const std::string kPublicOutputName = "AIFilterCam Output";
 constexpr int kCpuAndGpu = 1;
 constexpr int kLcmScheduler = 2;
+constexpr int kWebcamWidth = 1280;
+constexpr int kWebcamHeight = 720;
 
 bool isInternalServer(const ofxSyphonServerDescription & server) {
     return server.serverName == kPublicOutputName;
@@ -52,13 +53,15 @@ void ofApp::setup() {
     controls.setWidthElements(300);
     controls.add(prompt.set("prompt", "expressive oil painting, rich texture"));
     controls.add(strength.set("strength", 0.65f, 0.25f, 0.95f));
-    controls.add(steps.set("steps", 4, 1, 4));
+    controls.add(steps.set("steps", 2, 1, 4));
     controls.add(seed.set("seed", 42, 0, 999999));
     controls.add(smoothing.set("temporal blend", 0.15f, 0.0f, 0.90f));
-    controls.add(transitionDuration.set("transition (s)", 0.45f, 0.0f, 1.5f));
+    controls.add(transitionDuration.set("transition (s)", 0.15f, 0.0f, 1.5f));
     controls.add(transitionWarp.set("transition warp", 0.55f, 0.0f, 1.0f));
     controls.add(transitionMode.set("transition mode", 1, 0, 2));
     controls.add(enabled.set("AI enabled", true));
+    controls.add(useWebcam.set("use webcam", false));
+    controls.add(hideFaces.set("hide faces", false));
     controls.add(nextSourceButton.setup("next Syphon source"));
     nextSourceButton.addListener(this, &ofApp::selectNextSource);
 
@@ -70,8 +73,9 @@ void ofApp::update() {
     refreshSources();
     consumeInferenceOutput();
     updateDisplayPixels();
+    updateWebcam();
 
-    if (sourceIndex >= 0 && inputClient.lockTexture()) {
+    if (!webcamOpen && sourceIndex >= 0 && inputClient.lockTexture()) {
         auto & inputTexture = inputClient.getTexture();
         inputFbo.begin();
         ofClear(0, 0, 0, 255);
@@ -97,18 +101,21 @@ void ofApp::draw() {
     const ofRectangle outputBounds(gutter * 2.0f + previewWidth, 58.0f, previewWidth, previewHeight);
 
     ofSetColor(238);
-    ofDrawBitmapString("SYPHON IN", inputBounds.x, 35);
+    ofDrawBitmapString(webcamOpen ? "WEBCAM IN" : "SYPHON IN", inputBounds.x, 35);
     ofDrawBitmapString(enabled ? "AI OUTPUT" : "BYPASS OUTPUT", outputBounds.x, 35);
 
-    if (sourceIndex >= 0 && hasInputFrame) {
+    if (hasSource() && hasInputFrame) {
         drawPreview(inputFbo.getTexture(), inputBounds, "Waiting for source frame");
     } else {
         ofSetColor(70);
         ofDrawRectangle(inputBounds);
         ofSetColor(190);
-        const std::string message = sourceIndex >= 0
-            ? "Source selected; waiting for first frame"
-            : "No external Syphon source found";
+        std::string message = "No Syphon source found. Press W to use the webcam";
+        if (webcamOpen) {
+            message = "Waiting for the webcam. Check camera permission";
+        } else if (sourceIndex >= 0) {
+            message = "Source selected; waiting for first frame";
+        }
         ofDrawBitmapString(message, inputBounds.x + 18, inputBounds.y + 28);
     }
 
@@ -131,11 +138,14 @@ void ofApp::draw() {
     }
 
     ofSetColor(170);
-    const std::string sourceName = sourceIndex >= 0
-        ? sources[sourceIndex].appName + " / " + sources[sourceIndex].serverName
-        : "none";
+    std::string sourceName = "none";
+    if (webcamOpen) {
+        sourceName = "webcam";
+    } else if (sourceIndex >= 0) {
+        sourceName = sources[sourceIndex].appName + " / " + sources[sourceIndex].serverName;
+    }
     ofDrawBitmapString("Source: " + sourceName, gutter, inputBounds.getBottom() + 26);
-    ofDrawBitmapString("Arrows: source   Space: bypass   Tab: controls", gutter,
+    ofDrawBitmapString("Arrows: Syphon source   W: webcam   Space: bypass   Tab: controls", gutter,
                        inputBounds.getBottom() + 48);
 
     if (!hideControls) {
@@ -147,6 +157,11 @@ void ofApp::draw() {
             status = "Generating next AI frame...";
         } else if (hasAiFrame) {
             status = "Last inference: " + ofToString(inferenceSeconds.load(), 2) + " s";
+        }
+        if (hideFaces) {
+            const int faces = hiddenFaces;
+            status += faces < 0 ? "\nFace detection failed"
+                                : "\nFaces hidden: " + ofToString(faces);
         }
         ofDrawBitmapString("Core ML: " + status + "\nModel: SD-Turbo 640x384\nOutput: AIFilterCam Output",
                            ofGetWidth() - controlsWidth + 10.0f,
@@ -164,6 +179,7 @@ void ofApp::exit() {
     if (inferenceThread.joinable()) {
         inferenceThread.join();
     }
+    webcam.close();
 }
 
 void ofApp::keyPressed(int key) {
@@ -171,9 +187,12 @@ void ofApp::keyPressed(int key) {
         selectNextSource();
     } else if (key == OF_KEY_LEFT || key == OF_KEY_UP) {
         if (!sources.empty()) {
+            useWebcam = false;
             selectSource((sourceIndex - 1 + static_cast<int>(sources.size())) %
                          static_cast<int>(sources.size()));
         }
+    } else if (key == 'w' || key == 'W') {
+        useWebcam = !useWebcam;
     } else if (key == ' ') {
         enabled = !enabled;
     } else if (key == OF_KEY_TAB) {
@@ -218,20 +237,68 @@ void ofApp::selectSource(int index) {
     }
 
     sourceIndex = ofClamp(index, 0, static_cast<int>(sources.size()) - 1);
-    hasInputFrame = false;
+    if (!webcamOpen) {
+        hasInputFrame = false;
+    }
     inputClient.set(sources[sourceIndex]);
     selectedSourceId = sourceId(sources[sourceIndex]);
 }
 
 void ofApp::selectNextSource() {
     if (!sources.empty()) {
+        useWebcam = false;
         selectSource((sourceIndex + 1) % static_cast<int>(sources.size()));
     }
 }
 
+bool ofApp::hasSource() const {
+    return webcamOpen || sourceIndex >= 0;
+}
+
+void ofApp::updateWebcam() {
+    if (useWebcam != webcamOpen) {
+        hasInputFrame = false;
+        if (webcamOpen) {
+            webcam.close();
+            webcamOpen = false;
+        } else if (webcam.setup(kWebcamWidth, kWebcamHeight)) {
+            webcamOpen = true;
+        } else {
+            ofLogError("AIFilterCam") << "could not open the webcam";
+            webcam.close();
+            useWebcam = false;
+        }
+    }
+    if (!webcamOpen) {
+        return;
+    }
+
+    webcam.update();
+    if (!webcam.isFrameNew()) {
+        return;
+    }
+
+    // Crop the center to the model's aspect ratio instead of stretching it.
+    const float width = webcam.getWidth();
+    const float height = webcam.getHeight();
+    const float scale = std::max(kModelWidth / width, kModelHeight / height);
+    const float cropWidth = kModelWidth / scale;
+    const float cropHeight = kModelHeight / scale;
+    inputFbo.begin();
+    ofClear(0, 0, 0, 255);
+    ofSetColor(255);
+    webcam.getTexture().drawSubsection(0, 0, kModelWidth, kModelHeight,
+                                       (width - cropWidth) * 0.5f,
+                                       (height - cropHeight) * 0.5f,
+                                       cropWidth, cropHeight);
+    inputFbo.end();
+
+    hasInputFrame = true;
+    queueInference();
+}
+
 void ofApp::startInference() {
-    const std::string modelPath = ofToDataPath(
-        "coreml-sd-turbo-640x384/original/compiled", true);
+    const std::string modelPath = ofToDataPath("sd-turbo-live", true);
     if (!ofDirectory::doesDirectoryExist(modelPath)) {
         setInferenceStatus("model missing; run setup_coreml.sh");
         return;
@@ -249,6 +316,7 @@ void ofApp::inferenceLoop(std::string modelPath) {
 
     modelReady = true;
     setInferenceStatus("ready");
+    FaceMask faceMask;
 
     while (true) {
         std::vector<unsigned char> source;
@@ -257,6 +325,7 @@ void ofApp::inferenceLoop(std::string modelPath) {
         float currentSmoothing;
         int currentSteps;
         int currentSeed;
+        bool currentHideFaces;
         {
             std::unique_lock lock(inferenceMutex);
             inferenceCondition.wait(lock, [this] { return stopInference || inferenceRequested; });
@@ -269,10 +338,14 @@ void ofApp::inferenceLoop(std::string modelPath) {
             currentSmoothing = pendingSmoothing;
             currentSteps = pendingSteps;
             currentSeed = pendingSeed;
+            currentHideFaces = pendingHideFaces;
             inferenceRequested = false;
         }
 
         const auto started = std::chrono::steady_clock::now();
+        if (currentHideFaces) {
+            hiddenFaces = faceMask.apply(source.data(), kModelWidth, kModelHeight);
+        }
         currentStrength = ofClamp(currentStrength, 0.25f, 0.95f);
         currentSteps = std::max(currentSteps,
                                 static_cast<int>(std::ceil(1.0f / currentStrength)));
@@ -322,7 +395,6 @@ void ofApp::queueInference() {
         setInferenceStatus("input readback was not RGB");
         return;
     }
-    inputPixels.mirror(true, false);
 
     {
         std::lock_guard lock(inferenceMutex);
@@ -333,6 +405,7 @@ void ofApp::queueInference() {
         pendingSmoothing = smoothing;
         pendingSteps = steps;
         pendingSeed = seed;
+        pendingHideFaces = hideFaces;
         inferenceRequested = true;
     }
     inferenceCondition.notify_one();
@@ -349,16 +422,9 @@ void ofApp::consumeInferenceOutput() {
         outputReady = false;
     }
 
-    // Core ML returns rows bottom-up; flip into top-left display order.
+    // The model reads and returns rows top-down, the same as openFrameworks.
     ofPixels frame;
-    frame.allocate(kModelWidth, kModelHeight, OF_PIXELS_RGB);
-    const size_t rowBytes = static_cast<size_t>(kModelWidth) * 3;
-    for (int y = 0; y < kModelHeight; ++y) {
-        const unsigned char * source =
-            output.data() + static_cast<size_t>(kModelHeight - 1 - y) * rowBytes;
-        std::memcpy(frame.getData() + static_cast<size_t>(y) * rowBytes, source,
-                    rowBytes);
-    }
+    frame.setFromPixels(output.data(), kModelWidth, kModelHeight, OF_PIXELS_RGB);
 
     if (hasAiFrame) {
         previousAiPixels = currentAiPixels;

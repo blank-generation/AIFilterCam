@@ -920,7 +920,8 @@
 				"7F601607-EE92-4A2B-AA7E-D7A9242CD23A",
 				"1714B9A4-9A66-4EC4-9EFC-B48C88FFDC90",
 				"849FD362-EBA4-4F3C-B0E9-56A69E57A554",
-				"991B987C-E3D4-4A49-97F7-4A29DA99DE24"
+				"991B987C-E3D4-4A49-97F7-4A29DA99DE24",
+				"A1FC00010000000000000003"
 			],
 			"isa": "PBXSourcesBuildPhase",
 			"runOnlyForDeploymentPostprocessing": "0"
@@ -1097,7 +1098,9 @@
 			"children": [
 				"E4B69E1D0A3A1BDC003C02F2",
 				"E4B69E1E0A3A1BDC003C02F2",
-				"E4B69E1F0A3A1BDC003C02F2"
+				"E4B69E1F0A3A1BDC003C02F2",
+				"A1FC00010000000000000001",
+				"A1FC00010000000000000002"
 			],
 			"isa": "PBXGroup",
 			"path": "src",
@@ -1218,6 +1221,26 @@
 			"lastKnownFileType": "sourcecode.cpp.cpp",
 			"name": "ofxGuiGroup.cpp",
 			"sourceTree": "<group>"
+		},
+		"A1FC00010000000000000001": {
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"lastKnownFileType": "sourcecode.c.h",
+			"name": "FaceMask.h",
+			"path": "src/FaceMask.h",
+			"sourceTree": "SOURCE_ROOT"
+		},
+		"A1FC00010000000000000002": {
+			"explicitFileType": "sourcecode.cpp.objcpp",
+			"fileEncoding": "4",
+			"isa": "PBXFileReference",
+			"name": "FaceMask.mm",
+			"path": "src/FaceMask.mm",
+			"sourceTree": "SOURCE_ROOT"
+		},
+		"A1FC00010000000000000003": {
+			"fileRef": "A1FC00010000000000000002",
+			"isa": "PBXBuildFile"
 		}
 	},
 	"rootObject": "E4B69B4C0A3A1720003C02F2"

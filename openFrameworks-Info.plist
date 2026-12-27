@@ -23,7 +23,7 @@
 	<key>CFBundleVersion</key>
 	<string>${CURRENT_PROJECT_VERSION}</string>
 	<key>NSCameraUsageDescription</key>
-	<string>This app needs to access the camera</string>
+	<string>AIFilterCam uses the camera as a live video source for the AI filter.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>This app needs to access the microphone</string>
 	<key>NSHighResolutionCapable</key>

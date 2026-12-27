@@ -3,6 +3,7 @@
 #include "ofMain.h"
 #include "ofxGui.h"
 #include "ofxSyphon.h"
+#include "FaceMask.h"
 
 #include <atomic>
 #include <condition_variable>
@@ -23,6 +24,8 @@ private:
     void refreshSources();
     void selectSource(int index);
     void selectNextSource();
+    void updateWebcam();
+    bool hasSource() const;
     void startInference();
     void inferenceLoop(std::string modelPath);
     void queueInference();
@@ -42,6 +45,8 @@ private:
     ofxSyphonServerDirectory directory;
     ofxSyphonClient inputClient;
     ofxSyphonServer outputServer;
+    ofVideoGrabber webcam;
+    bool webcamOpen = false;
     ofFbo inputFbo;
     ofTexture displayTexture;
     ofPixels inputPixels;
@@ -67,6 +72,8 @@ private:
     ofParameter<float> transitionWarp;
     ofParameter<int> transitionMode;
     ofParameter<bool> enabled;
+    ofParameter<bool> useWebcam;
+    ofParameter<bool> hideFaces;
     ofxButton nextSourceButton;
 
     std::thread inferenceThread;
@@ -80,6 +87,7 @@ private:
     float pendingSmoothing = 0.15f;
     int pendingSteps = 4;
     int pendingSeed = 42;
+    bool pendingHideFaces = false;
     std::string inferenceStatus = "Core ML model not started";
     bool inferenceRequested = false;
     bool outputReady = false;
@@ -87,5 +95,6 @@ private:
     std::atomic<bool> modelReady = false;
     std::atomic<bool> inferenceBusy = false;
     std::atomic<float> inferenceSeconds = 0.0f;
+    std::atomic<int> hiddenFaces = 0;
     bool hideControls = false;
 };

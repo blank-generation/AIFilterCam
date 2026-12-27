@@ -2,8 +2,8 @@
 
 **A live AI video filter for VJs, running entirely on your Mac.**
 
-AIFilterCam takes any [Syphon](https://syphon.info) source, repaints it from a
-text prompt with SD-Turbo, and publishes the result as a new Syphon source for
+AIFilterCam takes a webcam or any [Syphon](https://syphon.info) source, repaints
+it from a text prompt with SD-Turbo, and publishes the result as a new Syphon source for
 your VJ, projection or streaming software.
 
 Inspired by [Dcam](https://github.com/keijiro/Dcam) by
@@ -22,12 +22,14 @@ Built with C++ and [openFrameworks](https://openframeworks.cc).
 ## How it works
 
 ```
-Syphon in -> 640x384 frame -> SD-Turbo (Core ML) -> temporal blend -> transition -> Syphon out
+Syphon or webcam in -> 640x384 frame -> SD-Turbo (Core ML) -> temporal blend -> transition -> Syphon out
 ```
 
 AIFilterCam always processes the newest available frame and skips the ones that
 arrive while the model is busy. The model runs at 640x384 on the CPU and GPU
-with the LCM scheduler.
+with the LCM scheduler. A tiny image encoder and decoder,
+[TAESD](https://github.com/madebyollin/taesd), replaces the original pair to cut
+the delay.
 
 ## Requirements
 
@@ -57,14 +59,15 @@ with the LCM scheduler.
    ```sh
    ./setup_coreml.sh
    PATH="/usr/bin:/bin:/usr/sbin:/sbin" /usr/bin/make Release
-   ./bin/AIFilterCam.app/Contents/MacOS/AIFilterCam
+   open bin/AIFilterCam.app
    ```
 
 `setup_coreml.sh` downloads fixed versions of both files and verifies the
 plugin's checksum.
 
-Start an app that publishes a Syphon source, then choose `AIFilterCam Output` as
-the source in the app that receives the result.
+For a quick test, press `W` to use your webcam and allow camera access when
+macOS asks. For live use, start an app that publishes a Syphon source, then
+choose `AIFilterCam Output` as the source in the app that receives the result.
 
 ## Controls
 
@@ -80,13 +83,18 @@ the source in the app that receives the result.
 - `transition warp`: amount of horizontal displacement used by the wipe and
   band effects.
 - `transition mode`: `0` crossfade, `1` staggered band dissolve, `2` wipe.
+- `use webcam`: uses the default camera instead of a Syphon source.
+- `hide faces`: finds faces and blurs them before the frame reaches the model, so
+  it has no facial features to follow. Bypass output is not blurred, and faces
+  that are turned away, small or covered can be missed. Do not rely on it for
+  privacy.
 - `AI enabled`: toggles between Core ML inference and direct passthrough.
 
 The transition runs on the CPU over the `640x384` keyframes and is applied to
 both the on-screen preview and the published `AIFilterCam Output`, so the
 latency between AI keyframes is filled with motion instead of a hard cut.
 
-Arrow keys select a Syphon source, Space toggles bypass, and Tab hides the
+Arrow keys select a Syphon source, W toggles the webcam, Space toggles bypass, and Tab hides the
 controls.
 
 ## Latency

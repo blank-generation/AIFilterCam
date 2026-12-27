@@ -75,7 +75,7 @@ LIB_FMOD=""
 GCC_PREPROCESSOR_DEFINITIONS=$(inherited) $(USER_PREPROCESSOR_DEFINITIONS)
 
 OTHER_CFLAGS = $(OF_CORE_CFLAGS)
-OTHER_LDFLAGS = $(OF_CORE_LIBS) $(OF_CORE_FRAMEWORKS) -L$(SRCROOT)/vendor/CoreML -lStableDiffusionPlugin -Wl,-rpath,@executable_path/../Frameworks
+OTHER_LDFLAGS = $(OF_CORE_LIBS) $(OF_CORE_FRAMEWORKS) -L$(SRCROOT)/vendor/CoreML -lStableDiffusionPlugin -framework Vision -Wl,-rpath,@executable_path/../Frameworks
 HEADER_SEARCH_PATHS = $(OF_CORE_HEADERS)
 
 //THIS MAKES SURE THE APP BUILDS INSIDE THE BIN FOLDER

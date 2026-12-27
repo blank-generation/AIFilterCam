@@ -11,6 +11,7 @@ bin/*
 # Downloaded by setup_coreml.sh
 .coreml-venv/
 bin/data/coreml-sd-turbo-640x384/
+bin/data/sd-turbo-live/
 vendor/CoreML/*.dylib
 vendor/CoreML/*.download
 
