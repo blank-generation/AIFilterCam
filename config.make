@@ -150,9 +150,9 @@ export MAC_OS_MIN_VERSION = 13.1
 
 # The generic macOS make template does not bundle addon frameworks. Syphon's
 # install name points inside the app, so copy it after the bundle is assembled.
-PROJECT_LDFLAGS = -L$(PROJECT_ROOT)/vendor/CoreML -lStableDiffusionPlugin -framework Vision -Wl,-rpath,@executable_path/../Frameworks
+PROJECT_LDFLAGS = -framework CoreML -framework Vision
 
-PROJECT_AFTER = mkdir -p "bin/$(BIN_NAME).app/Contents/Frameworks" && cp -R "$(OF_ROOT)/addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework" "bin/$(BIN_NAME).app/Contents/Frameworks/" && cp "vendor/CoreML/libStableDiffusionPlugin.dylib" "bin/$(BIN_NAME).app/Contents/Frameworks/"
+PROJECT_AFTER = mkdir -p "bin/$(BIN_NAME).app/Contents/Frameworks" && cp -R "$(OF_ROOT)/addons/ofxSyphon/libs/Syphon/lib/osx/Syphon.framework" "bin/$(BIN_NAME).app/Contents/Frameworks/"
 
 # Keep the app name fixed, whatever the project folder is called.
 APPNAME = AIFilterCam

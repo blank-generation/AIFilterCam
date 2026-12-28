@@ -3,6 +3,7 @@
 #include "ofMain.h"
 #include "ofxGui.h"
 #include "ofxSyphon.h"
+#include "Diffusion.h"
 #include "FaceMask.h"
 #include "LiveMotion.h"
 
@@ -42,8 +43,8 @@ private:
     void drawPreview(const ofTexture & texture, const ofRectangle & bounds,
                      const std::string & label) const;
 
-    static constexpr int kModelWidth = 640;
-    static constexpr int kModelHeight = 384;
+    static constexpr int kModelWidth = Diffusion::kWidth;
+    static constexpr int kModelHeight = Diffusion::kHeight;
 
     ofxSyphonServerDirectory directory;
     ofxSyphonClient inputClient;
@@ -91,11 +92,8 @@ private:
     std::vector<unsigned char> pendingInput;
     std::vector<unsigned char> latestOutput;
     std::vector<unsigned char> previousOutput;
-    std::string pendingPrompt;
-    float pendingStrength = 0.65f;
-    float pendingSmoothing = 0.15f;
-    int pendingSteps = 4;
-    int pendingSeed = 42;
+    Diffusion::Settings pendingSettings;
+    float pendingSmoothing = 0.0f;
     bool pendingHideFaces = false;
     std::string inferenceStatus = "Core ML model not started";
     bool inferenceRequested = false;

@@ -1,8 +1,8 @@
 """Makes a copy of the SD-Turbo denoiser that does half the work per pass.
 
-The Core ML plugin always sends the denoiser a pair of inputs, one without the
-prompt and one with it, for classifier-free guidance. SD-Turbo doesn't use
-guidance, so the first half is wasted. This edits the compiled model's program
+The converted denoiser takes a pair of inputs, one without the prompt and one
+with it, for classifier-free guidance. SD-Turbo doesn't use guidance, so the
+first half is wasted. This edits the compiled model's program
 text to take only the half with the prompt, run it, and return the result for
 both. The weights are unchanged and shared with the original through a link.
 

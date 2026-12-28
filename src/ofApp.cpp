@@ -4,20 +4,8 @@
 #include <chrono>
 #include <cmath>
 
-extern "C" {
-void * SDCreate(const char * resourcePath, int computeUnits);
-void SDSetConfig(void * plugin, const char * prompt, int scheduler,
-                 int stepCount, int seed, float guidanceScale);
-void SDGenerateFromImage(void * plugin, const unsigned char * image,
-                         int width, int height, float strength);
-const unsigned char * SDGetImage(void * plugin);
-void SDDestroy(void * plugin);
-}
-
 namespace {
 const std::string kPublicOutputName = "AIFilterCam Output";
-constexpr int kCpuAndGpu = 1;
-constexpr int kLcmScheduler = 2;
 constexpr int kWebcamWidth = 1280;
 constexpr int kWebcamHeight = 720;
 
@@ -56,8 +44,8 @@ void ofApp::setup() {
     controls.setup("AI FILTER CAM");
     controls.setWidthElements(300);
     controls.add(prompt.set("prompt", "expressive oil painting, rich texture"));
-    controls.add(strength.set("strength", 0.65f, 0.25f, 0.95f));
-    controls.add(steps.set("steps", 2, 1, 4));
+    controls.add(strength.set("strength", 0.5f, 0.1f, 0.95f));
+    controls.add(steps.set("steps", 1, 1, 4));
     controls.add(seed.set("seed", 42, 0, 999999));
     controls.add(smoothing.set("temporal blend", 0.0f, 0.0f, 0.90f));
     controls.add(liveMotion.set("live motion", 1.0f, 0.0f, 1.0f));
@@ -340,8 +328,8 @@ void ofApp::startInference() {
 
 void ofApp::inferenceLoop(std::string modelPath) {
     setInferenceStatus("loading model...");
-    void * plugin = SDCreate(modelPath.c_str(), kCpuAndGpu);
-    if (plugin == nullptr) {
+    Diffusion diffusion;
+    if (!diffusion.load(modelPath)) {
         setInferenceStatus("failed to load Core ML model");
         return;
     }
@@ -352,11 +340,8 @@ void ofApp::inferenceLoop(std::string modelPath) {
 
     while (true) {
         std::vector<unsigned char> source;
-        std::string currentPrompt;
-        float currentStrength;
+        Diffusion::Settings settings;
         float currentSmoothing;
-        int currentSteps;
-        int currentSeed;
         bool currentHideFaces;
         {
             std::unique_lock lock(inferenceMutex);
@@ -365,11 +350,8 @@ void ofApp::inferenceLoop(std::string modelPath) {
                 break;
             }
             source.swap(pendingInput);
-            currentPrompt = pendingPrompt;
-            currentStrength = pendingStrength;
+            settings = pendingSettings;
             currentSmoothing = pendingSmoothing;
-            currentSteps = pendingSteps;
-            currentSeed = pendingSeed;
             currentHideFaces = pendingHideFaces;
             inferenceRequested = false;
         }
@@ -378,17 +360,8 @@ void ofApp::inferenceLoop(std::string modelPath) {
         if (currentHideFaces) {
             hiddenFaces = faceMask.apply(source.data(), kModelWidth, kModelHeight);
         }
-        currentStrength = ofClamp(currentStrength, 0.25f, 0.95f);
-        currentSteps = std::max(currentSteps,
-                                static_cast<int>(std::ceil(1.0f / currentStrength)));
-        SDSetConfig(plugin, currentPrompt.c_str(), kLcmScheduler,
-                    currentSteps, currentSeed, 1.0f);
-        SDGenerateFromImage(plugin, source.data(), kModelWidth, kModelHeight,
-                            currentStrength);
-        const unsigned char * generated = SDGetImage(plugin);
-        if (generated != nullptr) {
-            std::vector<unsigned char> output(
-                generated, generated + kModelWidth * kModelHeight * 3);
+        std::vector<unsigned char> output;
+        if (diffusion.generate(source.data(), settings, output)) {
             if (previousOutput.size() == output.size() && currentSmoothing > 0.0f) {
                 for (size_t i = 0; i < output.size(); ++i) {
                     output[i] = static_cast<unsigned char>(
@@ -413,7 +386,6 @@ void ofApp::inferenceLoop(std::string modelPath) {
     }
 
     modelReady = false;
-    SDDestroy(plugin);
 }
 
 void ofApp::queueInference() {
@@ -440,11 +412,8 @@ void ofApp::queueInference() {
         std::lock_guard lock(inferenceMutex);
         pendingInput.assign(inputPixels.getData(),
                             inputPixels.getData() + inputPixels.size());
-        pendingPrompt = prompt;
-        pendingStrength = strength;
+        pendingSettings = {prompt, strength, steps, seed};
         pendingSmoothing = smoothing;
-        pendingSteps = steps;
-        pendingSeed = seed;
         pendingHideFaces = hideFaces;
         inferenceRequested = true;
     }

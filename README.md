@@ -64,10 +64,10 @@ it's running.
 
 ## What's new here
 
-This isn't a port of Dcam. The model, its Core ML conversion and the plugin that
-runs it all come from Keijiro's work. Here's what I added:
+This isn't a port of Dcam. The model is the same, and its Core ML conversion comes
+from Keijiro's work. Here's what I added:
 
-- **Live motion:** the AI only manages about three frames a second, which feels
+- **Live motion:** the AI only manages about five frames a second, which feels
   laggy when you're moving. So the app tracks the motion in the live video
   (optical flow) and pushes the last AI frame around to follow it.
 - **Syphon in and out:** it's one step in a chain, not the whole setup.
@@ -76,6 +76,10 @@ runs it all come from Keijiro's work. Here's what I added:
   encoder and decoder, took that from 488 ms to 37 ms per frame. The model was
   also running everything twice, for a feature SD-Turbo doesn't use, so I cut
   that too. That took it from about 2 frames a second to 3.
+- **My own pipeline:** the first version ran the model through Keijiro's plugin,
+  which prepares the prompt again for every frame. I wrote my own code to run the
+  model and it only does that when the prompt changes. The pictures are practically
+  the same, and it went from 3 frames a second to 5.
 - **Hide faces:** the model loves painting faces. This blurs them before it sees
   them, so you get something else instead.
 
@@ -86,10 +90,25 @@ Syphon or webcam in -> 640x384 frame -> SD-Turbo (Core ML) -> temporal blend -> 
 ```
 
 AIFilterCam always processes the newest available frame and skips the ones that
-arrive while the model is busy. The model runs at 640x384 on the CPU and GPU
-with the LCM scheduler. A tiny image encoder and decoder,
+arrive while the model is busy. The model runs at 640x384 on the CPU and GPU, and
+`src/Diffusion.mm` has the whole loop. A tiny image encoder and decoder,
 [TAESD](https://github.com/madebyollin/taesd), replaces the original pair to cut
 the delay.
+
+## Why not SDXS?
+
+[SDXS](https://github.com/IDKiro/sdxs) is a smaller model that takes about 60 ms a
+pass on my Mac, against 146 ms for SD-Turbo. I tried it, and it wouldn't follow the
+camera.
+
+SD-Turbo was trained to start from different amounts of noise. So I can add some
+noise to a camera frame, and it repaints what's left. SDXS was trained to make a
+picture in one step from pure noise. Give it that much noise and only about 7% of
+the camera signal survives, so it mostly ignores you. Give it less and the picture
+comes out blurry.
+
+For a live filter, following the video matters more than speed, so I kept SD-Turbo
+and cut the time around it instead.
 
 ## Build it yourself
 
@@ -118,7 +137,7 @@ You only need this if you want to change the code.
 2. Put this repository at `apps/myApps/AIFilterCam` in the same openFrameworks
    folder. The build relies on that location.
 
-3. From the AIFilterCam folder, download the plugin and model, then build and run:
+3. From the AIFilterCam folder, download the model, then build and run:
 
    ```sh
    ./setup_coreml.sh
@@ -126,8 +145,7 @@ You only need this if you want to change the code.
    open bin/AIFilterCam.app
    ```
 
-`setup_coreml.sh` downloads fixed versions of both files and verifies the
-plugin's checksum.
+`setup_coreml.sh` downloads a fixed version of the model.
 
 `release/package.sh` builds the zip that `install.sh` downloads.
 
@@ -143,12 +161,11 @@ an app that can turn NDI into Syphon.
 ## Controls
 
 - `prompt`: visual description applied to the source.
-- `strength`: input transformation strength. The minimum is `0.25` because an
-  LCM img2img run must contain at least one effective denoising step. It works in
-  whole steps, so at `steps` 2 most settings look the same. Use `steps` 4 for more
-  range.
-- `steps`: one to four configured LCM steps. The app raises this internally
-  when necessary to keep the selected strength valid.
+- `strength`: how far the picture can drift from the video. Around `0.3` it keeps
+  the scene and changes the texture, `0.5` repaints it, and from about `0.7` it
+  starts making its own picture.
+- `steps`: how many times the model goes over each frame, from one to four. More
+  adds detail and takes longer.
 - `seed`: fixed noise seed. Keeping it fixed reduces frame-to-frame flicker.
 - `temporal blend`: blends the previous AI result into the latest result. This
   reduces flicker but leaves a faint double outline on moving subjects.
@@ -175,12 +192,12 @@ and Tab hides the controls.
 ## Latency
 
 Measured on a MacBook Pro with an M4 Pro (16-core GPU, 24 GB), at 640x384 and the
-default `strength` of 0.65:
+default `strength` of 0.5:
 
-| | `steps` 2 (default) | `steps` 4 |
-|---|---|---|
-| Time per AI frame | 0.33 s | 0.47 s |
-| New AI frames per second | 3 | 2.1 |
+| | `steps` 1 (default) | `steps` 2 | `steps` 4 |
+|---|---|---|---|
+| Time per AI frame | 0.20 s | about 0.35 s | about 0.65 s |
+| New AI frames per second | 5 | about 3 | about 1.5 |
 
 **The output itself runs at 60 fps.** Between AI frames, live motion moves the
 latest one to follow the video, which takes under 3 ms per frame. Fast movement
@@ -192,8 +209,9 @@ frame.
 AIFilterCam is inspired by [Dcam](https://github.com/keijiro/Dcam), Keijiro
 Takahashi's Unity project for live AI visuals. It uses the same SD-Turbo model and
 started from the same inference settings, along with his Core ML
-[model conversion](https://huggingface.co/keijiro-tk/coreml-sd-turbo-640x384)
-and [plugin](https://github.com/keijiro/UnityMLStableDiffusion). The fast image
+[model conversion](https://huggingface.co/keijiro-tk/coreml-sd-turbo-640x384).
+The first version also used his
+[plugin](https://github.com/keijiro/UnityMLStableDiffusion). The fast image
 encoder and decoder are [TAESD](https://github.com/madebyollin/taesd) by Ollin
 Boer Bohan. AIFilterCam is not affiliated with Dcam.
 
@@ -201,7 +219,7 @@ Boer Bohan. AIFilterCam is not affiliated with Dcam.
 
 Powered by Stability AI.
 
-The code is available under the [MIT licence](LICENSE). The SD-Turbo model, plugin
-and libraries are downloaded separately, and TAESD is included. Each has its own
+The code is available under the [MIT licence](LICENSE). The SD-Turbo model and
+libraries are downloaded separately, and TAESD is included. Each has its own
 terms, listed in [THIRD_PARTY.md](THIRD_PARTY.md). SD-Turbo in particular uses the Stability AI
 Community License, which limits commercial use for larger organisations.
