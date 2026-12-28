@@ -91,6 +91,21 @@ with the LCM scheduler. A tiny image encoder and decoder,
 [TAESD](https://github.com/madebyollin/taesd), replaces the original pair to cut
 the delay.
 
+## Why not SDXS?
+
+[SDXS](https://github.com/IDKiro/sdxs) is a smaller model that takes about 60 ms a
+pass on my Mac, against 146 ms for SD-Turbo. I tried it, and it wouldn't follow the
+camera.
+
+SD-Turbo was trained to start from different amounts of noise. So I can add some
+noise to a camera frame, and it repaints what's left. SDXS was trained to make a
+picture in one step from pure noise. Give it that much noise and only about 7% of
+the camera signal survives, so it mostly ignores you. Give it less and the picture
+comes out blurry.
+
+For a live filter, following the video matters more than speed, so I kept SD-Turbo
+and cut the time around it instead.
+
 ## Build it yourself
 
 You only need this if you want to change the code.
