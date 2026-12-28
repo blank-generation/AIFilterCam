@@ -13,6 +13,10 @@ Inspired by [Dcam](https://github.com/keijiro/Dcam) by
 
 *Webcam in, AI out, with the prompt "Abstract Cityscape" and `hide faces` on.*
 
+![Webcam input on the left and AIFilterCam output on the right: a person in a red jumper becomes a painting of large flowers and leaves in the same pinks and reds](docs/demo-flowers.gif)
+
+*The same setup in v0.2, with a different prompt.*
+
 - **Local:** inference runs through Core ML. After setup it needs no internet
   connection or API key.
 - **Responsive:** inference runs on a background thread, so the UI and Syphon
