@@ -1,0 +1,16 @@
+This Stability AI Model is licensed under the Stability AI Community License,
+Copyright © Stability AI Ltd. All Rights Reserved
+
+Powered by Stability AI
+
+The notice above applies to SD-Turbo. Its licence is in SD-Turbo.md.
+
+SD-Turbo was modified for AIFilterCam:
+
+- Keijiro Takahashi converted it to Core ML at 640x384
+  (https://huggingface.co/keijiro-tk/coreml-sd-turbo-640x384).
+- AIFilterCam edits the converted denoiser's program (Unet.mlmodelc/model.mil)
+  so it runs only the half of each input pair that uses the prompt, and returns
+  that result for both halves. The weights are unchanged.
+- AIFilterCam uses TAESD by Ollin Boer Bohan in place of SD-Turbo's original
+  image encoder and decoder. TAESD has its own MIT licence, in TAESD.txt.

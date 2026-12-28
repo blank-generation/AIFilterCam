@@ -24,6 +24,31 @@ Built with C++ and [openFrameworks](https://openframeworks.cc).
 
 *First built in September 2026, reworked and published December 2026.*
 
+## Try it
+
+You need an Apple silicon Mac (M1 or later) with macOS 13.1 or later, and about
+3 GB of free disk space. Paste this into Terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/blank-generation/AIFilterCam/main/install.sh | zsh
+```
+
+It puts the app and the model (a 2.4 GB download) in
+`~/Applications/AIFilterCam`. You can [read the script](install.sh) first. If the
+download stops partway, run the same line again to continue. To uninstall, delete
+that folder.
+
+Then start it, press `W` to use your webcam, and allow camera access when macOS
+asks:
+
+```sh
+open ~/Applications/AIFilterCam/AIFilterCam.app
+```
+
+This is an early release, so
+[tell me](https://github.com/blank-generation/AIFilterCam/issues) if something
+doesn't work.
+
 ## Why I made it
 
 I write openFrameworks apps and shaders for live visuals, mostly as part of
@@ -66,7 +91,11 @@ with the LCM scheduler. A tiny image encoder and decoder,
 [TAESD](https://github.com/madebyollin/taesd), replaces the original pair to cut
 the delay.
 
-## Requirements
+## Build it yourself
+
+You only need this if you want to change the code.
+
+### Requirements
 
 - Apple silicon Mac with macOS 13.1 or later
 - Xcode with its command line tools
@@ -75,7 +104,7 @@ the delay.
 - Python 3, used only to download the model
 - About 2.5 GB of free disk space
 
-## Setup
+### Setup
 
 1. Install ofxSyphon in your openFrameworks folder. AIFilterCam was developed
    against commit `fb2aac0`.
@@ -99,6 +128,10 @@ the delay.
 
 `setup_coreml.sh` downloads fixed versions of both files and verifies the
 plugin's checksum.
+
+`release/package.sh` builds the zip that `install.sh` downloads.
+
+## Using it live
 
 For a quick test, press `W` to use your webcam and allow camera access when
 macOS asks. For live use, start an app that publishes a Syphon source, then
@@ -165,6 +198,8 @@ encoder and decoder are [TAESD](https://github.com/madebyollin/taesd) by Ollin
 Boer Bohan. AIFilterCam is not affiliated with Dcam.
 
 ## Licence
+
+Powered by Stability AI.
 
 The code is available under the [MIT licence](LICENSE). The SD-Turbo model, plugin
 and libraries are downloaded separately, and TAESD is included. Each has its own
