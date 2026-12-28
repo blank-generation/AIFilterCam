@@ -12,6 +12,7 @@ bin/*
 .coreml-venv/
 bin/data/coreml-sd-turbo-640x384/
 bin/data/sd-turbo-live/
+bin/data/sd-turbo-single-pass/
 vendor/CoreML/*.dylib
 vendor/CoreML/*.download
 

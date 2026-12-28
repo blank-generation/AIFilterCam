@@ -61,9 +61,15 @@ snapshot_download(
 PY
 
 # The app loads this folder: SD-Turbo with the much faster TAESD image encoder
-# and decoder from models/taesd in place of the originals.
+# and decoder from models/taesd in place of the originals, and a denoiser that
+# skips the half of each pass SD-Turbo does not need.
 /bin/mkdir -p "$LIVE_DIR"
-for file in Unet.mlmodelc TextEncoder.mlmodelc merges.txt vocab.json; do
+SINGLE_PASS_DIR="$ROOT/bin/data/sd-turbo-single-pass"
+/bin/mkdir -p "$SINGLE_PASS_DIR"
+"$PYTHON" "$ROOT/models/sd-turbo/single_pass.py" \
+    "$MODEL_DIR/original/compiled/Unet.mlmodelc" "$SINGLE_PASS_DIR/Unet.mlmodelc"
+/bin/ln -sfn "../sd-turbo-single-pass/Unet.mlmodelc" "$LIVE_DIR/Unet.mlmodelc"
+for file in TextEncoder.mlmodelc merges.txt vocab.json; do
     /bin/ln -sfn "../coreml-sd-turbo-640x384/original/compiled/$file" "$LIVE_DIR/$file"
 done
 for file in VAEEncoder.mlmodelc VAEDecoder.mlmodelc; do

@@ -42,13 +42,15 @@ it's running.
 This isn't a port of Dcam. The model, its Core ML conversion and the plugin that
 runs it all come from Keijiro's work. Here's what I added:
 
-- **Live motion:** the AI only manages a couple of frames a second, which feels
+- **Live motion:** the AI only manages about three frames a second, which feels
   laggy when you're moving. So the app tracks the motion in the live video
   (optical flow) and pushes the last AI frame around to follow it.
 - **Syphon in and out:** it's one step in a chain, not the whole setup.
 - **Faster frames:** a lot of the time was going into getting images in and out
   of the model, not the AI part itself. Swapping in TAESD, a much smaller
-  encoder and decoder, took that from 488 ms to 37 ms per frame.
+  encoder and decoder, took that from 488 ms to 37 ms per frame. The model was
+  also running everything twice, for a feature SD-Turbo doesn't use, so I cut
+  that too.
 - **Hide faces:** the model loves painting faces. This blurs them before it sees
   them, so you get something else instead.
 
@@ -109,7 +111,9 @@ an app that can turn NDI into Syphon.
 
 - `prompt`: visual description applied to the source.
 - `strength`: input transformation strength. The minimum is `0.25` because an
-  LCM img2img run must contain at least one effective denoising step.
+  LCM img2img run must contain at least one effective denoising step. It works in
+  whole steps, so at `steps` 2 most settings look the same. Use `steps` 4 for more
+  range.
 - `steps`: one to four configured LCM steps. The app raises this internally
   when necessary to keep the selected strength valid.
 - `seed`: fixed noise seed. Keeping it fixed reduces frame-to-frame flicker.
@@ -142,8 +146,8 @@ default `strength` of 0.65:
 
 | | `steps` 2 (default) | `steps` 4 |
 |---|---|---|
-| Time per AI frame | 0.43 s | 0.73 s |
-| New AI frames per second | 2.3 | 1.4 |
+| Time per AI frame | 0.33 s | 0.47 s |
+| New AI frames per second | 3 | 2.1 |
 
 **The output itself runs at 60 fps.** Between AI frames, live motion moves the
 latest one to follow the video, which takes under 3 ms per frame. Fast movement
