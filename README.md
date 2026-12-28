@@ -81,9 +81,9 @@ from Keijiro's work. Here's what I added:
   also running everything twice, for a feature SD-Turbo doesn't use, so I cut
   that too. That took it from about 2 frames a second to 3.
 - **My own pipeline:** the first version ran the model through Keijiro's plugin,
-  which prepares the prompt again for every frame. I wrote my own code to run the
-  model and it only does that when the prompt changes. The pictures are practically
-  the same, and it went from 3 frames a second to 5.
+  which prepares the prompt again for every frame. Now that only happens when the
+  prompt changes. The pictures are practically the same, and it went from 3 frames
+  a second to 5.
 - **Hide faces:** the model loves painting faces. This blurs them before it sees
   them, so you get something else instead.
 
