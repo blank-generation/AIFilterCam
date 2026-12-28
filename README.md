@@ -75,8 +75,7 @@ runs it all come from Keijiro's work. Here's what I added:
   of the model, not the AI part itself. Swapping in TAESD, a much smaller
   encoder and decoder, took that from 488 ms to 37 ms per frame. The model was
   also running everything twice, for a feature SD-Turbo doesn't use, so I cut
-  that too. It used to run at about 2 AI frames a second, and now it's optimised
-  to run at 3.
+  that too. That took it from about 2 frames a second to 3.
 - **Hide faces:** the model loves painting faces. This blurs them before it sees
   them, so you get something else instead.
 
