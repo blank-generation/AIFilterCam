@@ -39,8 +39,7 @@ OF_ROOT="$OF_ROOT" /usr/bin/perl -0777 -pi -e 's/\Q$ENV{OF_ROOT}\E/"_" x length(
 
 # An ad hoc signature: free, but without a paid Apple certificate macOS blocks
 # copies downloaded with a browser until the user allows them.
-for item in "$APP/Contents/Frameworks/libStableDiffusionPlugin.dylib" \
-            "$APP/Contents/Frameworks/Syphon.framework" "$APP"; do
+for item in "$APP/Contents/Frameworks/Syphon.framework" "$APP"; do
     /usr/bin/codesign --force --sign - "$item"
 done
 /usr/bin/codesign --verify --deep --strict "$APP"

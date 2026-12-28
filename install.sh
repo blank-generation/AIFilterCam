@@ -8,8 +8,8 @@
 set -euo pipefail
 
 # release/package.sh reads the version and fills in the checksum.
-VERSION="0.1.0"
-ZIP_SHA256="82344f0bd46e4f48ea002bc3186a69a26a806c38266f338141a1509695d3b492"
+VERSION="0.2.0"
+ZIP_SHA256="1fd97a5dfcce7ed5ec9eb2ab6e11753bf3e319ac51c483cd041ffbc5759df6bd"
 ZIP_URL="https://github.com/blank-generation/AIFilterCam/releases/download/v$VERSION/AIFilterCam-$VERSION.zip"
 
 MODEL_REVISION="641dd6bbfca335cbb39b44320129519657ae0c36"
